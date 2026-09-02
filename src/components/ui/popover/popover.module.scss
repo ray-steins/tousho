@@ -1,0 +1,113 @@
+@use '../../../styles/utils/index.scss' as *;
+
+.popover-content {
+	@include transition;
+
+  max-width: 500px;
+  max-height: 200px;
+
+  background-color: var(--color-background-container);
+  
+  border: var(--border-size-container) solid var(--color-border);
+  border-radius: var(--border-radius-container);
+
+  padding: var(--unit-16px);
+
+  animation-duration: var(--transition-speed	);
+	animation-timing-function: var(--transition-timing);
+	will-change: transform, opacity;
+
+	&[data-state="open"][data-side="top"] {
+		animation-name: slideDownAndFade;
+	}
+	&[data-state="open"][data-side="right"] {
+		animation-name: slideLeftAndFade;
+	}
+	&[data-state="open"][data-side="bottom"] {
+		animation-name: slideUpAndFade;
+	}
+	&[data-state="open"][data-side="left"] {
+		animation-name: slideRightAndFade;
+	}
+
+	&:focus {
+		@include containerDropShadow;
+
+		border-color: var(--color-primary);
+
+		.popover-content__arrow {
+			fill: var(--color-primary);
+		}
+	}
+
+	&__arrow {
+		fill: var(--color-border);
+	}
+
+  &__close {
+		all: unset;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 5px;
+    right: 5px;
+
+    color: var(--color-foreground);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &:active {
+      color: var(--color-mute);
+    }
+  }
+}
+
+@keyframes slideUpAndFade {
+	from {
+		opacity: 0;
+		transform: translateY(2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideRightAndFade {
+	from {
+		opacity: 0;
+		transform: translateX(-2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideDownAndFade {
+	from {
+		opacity: 0;
+		transform: translateY(-2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideLeftAndFade {
+	from {
+		opacity: 0;
+		transform: translateX(2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
