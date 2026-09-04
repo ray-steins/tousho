@@ -1,3 +1,4 @@
+// -- Utilities
 @mixin full-center {
   display: flex;
   align-items: center;
@@ -53,6 +54,20 @@
   padding-right: $right;
 }
 
+@mixin transition {
+  transition: var(--transition-speed) var(--transition-timing);
+}
+
+@mixin dynamic-hover-press($color: var(--color-background), $hover-i: 0.05, $press-i: 0.1) {
+  &:hover {
+    background-color: oklch(from $color calc(l - $hover-i) c h);
+  }
+  &:active {
+    background-color: oklch(from $color calc(l - $press-i) c h);
+  } 
+}
+
+// -- Universal Styles
 @mixin container {
   background-color: var(--color-background-container);
   border: var(--border-size-container) solid var(--color-border);
@@ -72,20 +87,20 @@
   border-radius: 4px;  
 }
 
-@mixin dynamic-hover-press($color: var(--color-background), $hover-i: 0.05, $press-i: 0.1) {
-  &:hover {
-    background-color: oklch(from $color calc(l - $hover-i) c h);
-  }
-  &:active {
-    background-color: oklch(from $color calc(l - $press-i) c h);
-  } 
+@mixin floating-overlay {
+  background-color: var(--color-background-container);
+  
+  border: var(--border-size-container) solid var(--color-border);
+  border-radius: var(--border-radius-container);
+
+  padding: var(--unit-16px);
+
+  animation-duration: var(--transition-speed);
+	animation-timing-function: var(--transition-timing);
+	will-change: transform, opacity;
 }
 
-@mixin transition {
-  transition: var(--transition-speed) var(--transition-timing);
-}
-
-// -- BUTTONS
+// -- Button Styles
 @mixin button {
   @include transition;
 

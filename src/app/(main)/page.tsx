@@ -1,7 +1,7 @@
 import { Tab, TabProps } from "@/components/contianers/tab/Tab";
 import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input/Input";
-import { TestPopover } from "@/components/ui/popover/Popover";
+import { Popover } from "@/components/ui/popover/Popover";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -45,21 +45,21 @@ export default function MainPage() {
         gap: 'var(--unit-16px)',
         padding: 'var(--unit-16px)'
       }}>
-        <TestPopover trigger={<PrimaryButton>Primary</PrimaryButton>}>
+        <Popover trigger={<PrimaryButton>Primary</PrimaryButton>}>
           <div>
             <h3>Primary Button</h3>
           </div>
-        </TestPopover>
-        <TestPopover trigger={<GhostButton>Ghost</GhostButton>}>
+        </Popover>
+        <Popover trigger={<GhostButton>Ghost</GhostButton>}>
           <div>
             <h3>Ghost Button</h3>
           </div>
-        </TestPopover>
-        <TestPopover trigger={<BlankButton>Blank</BlankButton>}>
+        </Popover>
+        <Popover trigger={<BlankButton>Blank</BlankButton>}>
           <div>
             <h3>Blank Button</h3>
           </div>
-        </TestPopover> 
+        </Popover> 
       </div>
       <div
         style={{
