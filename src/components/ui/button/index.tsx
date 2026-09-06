@@ -1,14 +1,13 @@
 'use client';
 
-import { forwardRef } from 'react';
 import _Button from "./_button";
 import { ButtonProps } from "./_button";
 import { ButtonVariants } from "@/types/UI";
 
 function createActionButtonVariant(variant: ButtonVariants) {
-  return forwardRef<HTMLButtonElement, Omit<ButtonProps, 'variant'>>((props, ref) => {
-    return <_Button ref={ref} variant={variant} {...props} />
-  });
+  return (props: Omit<ButtonProps, 'variant'>) => (
+    <_Button variant={variant} {...props}/>
+  )
 }
 
 export const PrimaryButton = createActionButtonVariant('primary');

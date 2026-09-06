@@ -1,6 +1,5 @@
 'use client'
 
-import React, { forwardRef } from "react";
 import { Tooltip as RadixTooltip } from "radix-ui";
 import { ComponentPropsWithoutRef } from 'react';
 
@@ -8,16 +7,18 @@ type TooltipProps = ComponentPropsWithoutRef<typeof RadixTooltip.Root> & {
   children: React.ReactNode;
   text: React.ReactNode;
   contentProps?: ComponentPropsWithoutRef<typeof RadixTooltip.Content>;
+  ref?: React.Ref<HTMLButtonElement>
 };
 
 import style from './tooltip.module.scss';
 
-const Tooltip = forwardRef<HTMLButtonElement, TooltipProps>(function Tooltip({
+export default function Tooltip({
   children,
   text,
   contentProps,
+  ref,
   ...props
-}, ref) {
+}: TooltipProps) {
   return (
     <>
       <RadixTooltip.Root>
@@ -38,6 +39,4 @@ const Tooltip = forwardRef<HTMLButtonElement, TooltipProps>(function Tooltip({
       </RadixTooltip.Root>
     </>
   )
-});
-
-export default Tooltip;
+}

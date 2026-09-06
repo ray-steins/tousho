@@ -1,6 +1,6 @@
 'use client'
 
-import React from "react";
+import { Fragment } from "react";
 
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "@radix-ui/react-icons";
 import { Select as RadixSelect } from "radix-ui";
@@ -55,7 +55,7 @@ export default function Select({
             <RadixSelect.Viewport className={style['select-content__viewport']}>
               {Object.entries(data).map(([group, options], i) => {
                 return (
-                  <React.Fragment key={`${group}-${i}`}>
+                  <Fragment key={`${group}-${i}`}>
                     {options.length >= 2 && i !== 1 ? <RadixSelect.Separator /> : <></>}
                     <RadixSelect.Group className={style['select-group']}>
                       <RadixSelect.Label className={style['select-group__label']}>{ group }</RadixSelect.Label>
@@ -71,7 +71,7 @@ export default function Select({
                         )
                       })}
                     </RadixSelect.Group>
-                  </React.Fragment>
+                  </Fragment>
                 )
               })}
             </RadixSelect.Viewport>
@@ -85,16 +85,17 @@ export default function Select({
   )
 }
 
-const SelectItem = React.forwardRef<React.ComponentRef<typeof RadixSelect.Item>, React.ComponentPropsWithoutRef<typeof RadixSelect.Item>>(function SelectItem({ 
-  children, 
-  className, 
-  ...props 
-}, forwardedRef) {
+function SelectItem({
+  children,
+  className,
+  ref,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof RadixSelect.Item> & { ref?: React.Ref<HTMLDivElement> }) {
 	return (
 		<RadixSelect.Item
 			className={`${className} ${style['select-group__item']}`}
 			{...props}
-			ref={forwardedRef}
+			ref={ref}
 		>
 			<RadixSelect.ItemText>{children}</RadixSelect.ItemText>
 			<RadixSelect.ItemIndicator className={style['select-group__item__indicator']}>
@@ -102,4 +103,4 @@ const SelectItem = React.forwardRef<React.ComponentRef<typeof RadixSelect.Item>,
 			</RadixSelect.ItemIndicator>
 		</RadixSelect.Item>
 	);
-});
+}

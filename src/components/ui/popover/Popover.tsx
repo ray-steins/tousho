@@ -1,45 +1,52 @@
 'use client';
 
-import { Popover as RadixPopover } from 'radix-ui'
+import * as RadixPopover from '@radix-ui/react-popover';
 import { Cross2Icon } from "@radix-ui/react-icons";
 import { ComponentPropsWithoutRef } from 'react';
 
 import style from './popover.module.scss';
 
-type PopoverProps = ComponentPropsWithoutRef<typeof RadixPopover.Root> & {
-  trigger: React.ReactNode;
-  contentProps?: ComponentPropsWithoutRef<typeof RadixPopover.Content>;
-  showClose?: boolean;
+type PopoverProps = ComponentPropsWithoutRef<typeof RadixPopover.Content> & {
+  trigger: React.ReactNode,
+  rootProps?: ComponentPropsWithoutRef<typeof RadixPopover.Root>,
+  showClose?: boolean,
+  ref?: React.Ref<HTMLDivElement>
 };
 
-export function Popover({
+export const Popover = ({
   children,
   trigger,
-  contentProps,
-  showClose=false,
-  ...rootProps
-}: PopoverProps) {
+  rootProps,
+  showClose = false,
+  className,
+  sideOffset = 5,
+  ref,
+  ...contentProps
+}: PopoverProps) => {
   return (
     <RadixPopover.Root {...rootProps}>
       <RadixPopover.Trigger asChild>
-        <span>{ trigger }</span>
+        {trigger}
       </RadixPopover.Trigger>
+
       <RadixPopover.Portal>
         <RadixPopover.Content
-         className={style['popover-content']} 
-         sideOffset={5}
-
-         {...contentProps}
+          ref={ref}
+          className={`${style['popover-content']} ${className || ''}`}
+          sideOffset={sideOffset}
+          {...contentProps}
         >
-          { children }
+          {children}
           {showClose && (
             <RadixPopover.Close aria-label="Close" className={style['popover-content__close']}>
               <Cross2Icon />
             </RadixPopover.Close>
           )}
-          <RadixPopover.Arrow className={style['popover-content__arrow']}/>
+          <RadixPopover.Arrow className={style['popover-content__arrow']} />
         </RadixPopover.Content>
       </RadixPopover.Portal>
     </RadixPopover.Root>
-  )
-}
+  );
+};
+
+Popover.displayName = 'Popover';

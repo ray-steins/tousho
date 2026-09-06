@@ -1,23 +1,24 @@
 'use client';
 
-import { forwardRef } from 'react';
 import { UIComponentSizes, ButtonVariants } from "@/types/UI"
 import btnStyle from './button.module.scss';
 
 export type ButtonProps = {
   variant: ButtonVariants
   interactive?: boolean,
-  size?: UIComponentSizes
+  size?: UIComponentSizes,
+  ref?: React.Ref<HTMLButtonElement>
 } & React.ComponentProps<'button'>;
 
-const _Button = forwardRef<HTMLButtonElement, ButtonProps>(function _Button({
+export default function Button({
   className,
   size = 'm',
   variant,
   children,
   interactive = true,
+  ref,
   ...props
-}, ref) {
+}: ButtonProps) {
   const classes = [
     btnStyle['btn'],
     btnStyle[`btn--${size}`],
@@ -35,6 +36,4 @@ const _Button = forwardRef<HTMLButtonElement, ButtonProps>(function _Button({
       { children }
     </button>
   )
-});
-
-export default _Button;
+}

@@ -1,7 +1,7 @@
 'use client'
 
 import { neutralizeString } from "@/lib/utils/stringUtils";
-import React, { useState } from "react"
+import { Fragment, useState } from "react"
 import { Tabs } from 'radix-ui';
 
 import style from './tab.module.scss';
@@ -40,7 +40,7 @@ export function Tab({ data }: { data: TabProps }) {
       >
         {dataValues.map((v, i) => {
           return (
-            <React.Fragment key={`${v.label}-${i}`}>
+            <Fragment key={`${v.label}-${i}`}>
               <Tabs.List 
                 key={`${v.label}-${i}`} 
                 aria-label={v.label}
@@ -78,7 +78,7 @@ export function Tab({ data }: { data: TabProps }) {
                   </Tabs.Content>
                 )
               })}
-            </React.Fragment>
+            </Fragment>
           )
         })}
       </Tabs.Root>
