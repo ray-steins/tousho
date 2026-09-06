@@ -2,6 +2,7 @@ import { Tab, TabProps } from "@/components/contianers/tab/Tab";
 import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input/Input";
 import { Popover } from "@/components/ui/popover/Popover";
+import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -38,37 +39,84 @@ export default function MainPage() {
     }
   }
 
+  const SelectData: GroupedSelectOption = {
+    Fontaine: [
+      {
+        label: 'Furina',
+        value: 'furina',
+      },
+      {
+        label: 'Neuvillette',
+        value: 'neuvillette'
+      }
+    ],
+    Natlan: [
+      {
+        label: 'Mualani',
+        value: 'mualani'
+      },
+      {
+        label: 'Mavuika',
+        value: 'mavuika'
+      }
+    ]
+  }
+
+  const SelectTrigger = {
+    label: 'Characters',
+    placeholder: 'Select a character...'
+  }
+
   return (
-    <>
+    <div style={{
+      padding: 'var(--unit-16px)'
+    }}>
       <div style={{
         display: 'flex',
         gap: 'var(--unit-16px)',
-        padding: 'var(--unit-16px)'
       }}>
-        <Popover trigger={<PrimaryButton>Primary</PrimaryButton>}>
+        <Popover trigger={
+          <PrimaryButton>Primary</PrimaryButton>
+        }>
           <div>
-            <h3>Primary Button</h3>
+            <h4>Primary Button</h4>
+            <p>
+              the most prominent, high-emphasis interactive elements used in user interfaces to guide users toward the main action on a page
+            </p>
           </div>
         </Popover>
-        <Popover trigger={<GhostButton>Ghost</GhostButton>}>
+        <Popover trigger={
+          <GhostButton>Ghost</GhostButton>
+        }>
           <div>
-            <h3>Ghost Button</h3>
+            <h4>Ghost Button</h4>
+            <p>
+              transparent, minimalist user interface elements defined by a thin outer border and plain text inside, featuring no solid background fill
+            </p>
           </div>
         </Popover>
         <Popover trigger={<BlankButton>Blank</BlankButton>}>
           <div>
-            <h3>Blank Button</h3>
+            <h4>Blank Button</h4>
+            <p>
+              low-emphasis, clickable text labels without a background fill or border used for secondary actions
+            </p>
           </div>
         </Popover> 
       </div>
       <div
         style={{
           width: '500px',
-          padding: 'var(--unit-16px)'
         }}
       >
         <Tab data={TabData}/>
       </div>
-    </>
+      <div>
+        <Select 
+          trigger={SelectTrigger} 
+          data={SelectData}
+        />
+      </div>
+    </div>
   )
 }

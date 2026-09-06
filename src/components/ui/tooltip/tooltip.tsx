@@ -1,28 +1,43 @@
 'use client'
 
+import React, { forwardRef } from "react";
 import { Tooltip as RadixTooltip } from "radix-ui";
+import { ComponentPropsWithoutRef } from 'react';
 
-export default function Tooltip({
-  children,
-  text
-}: {
+type TooltipProps = ComponentPropsWithoutRef<typeof RadixTooltip.Root> & {
   children: React.ReactNode;
-  text: string
-}) {
+  text: React.ReactNode;
+  contentProps?: ComponentPropsWithoutRef<typeof RadixTooltip.Content>;
+};
+
+import style from './tooltip.module.scss';
+
+const Tooltip = forwardRef<HTMLButtonElement, TooltipProps>(function Tooltip({
+  children,
+  text,
+  contentProps,
+  ...props
+}, ref) {
   return (
     <>
-      <RadixTooltip.Provider>
-        <RadixTooltip.Root>
-          <RadixTooltip.Trigger>
-            { children }
-          </RadixTooltip.Trigger>
-        </RadixTooltip.Root>
+      <RadixTooltip.Root>
+        <RadixTooltip.Trigger asChild ref={ref} {...props}>
+          {children}
+        </RadixTooltip.Trigger>
         <RadixTooltip.Portal>
-          <RadixTooltip.Content>
-            { text }
+          <RadixTooltip.Content 
+            className={style['tooltip-content']}
+            sideOffset={5} 
+
+            {...contentProps}
+          >
+            {text}
+            <RadixTooltip.Arrow className={style['tooltip-content__arrow']} />
           </RadixTooltip.Content>
         </RadixTooltip.Portal>
-      </RadixTooltip.Provider>
+      </RadixTooltip.Root>
     </>
   )
-}
+});
+
+export default Tooltip;

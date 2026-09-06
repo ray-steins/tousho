@@ -34,12 +34,20 @@
 
 @mixin ghost-button {
   background-color: #00000000;
-  border: calc(var(--border-size-container) + .5px) solid var(--color-primary);
+  border: calc(var(--border-size-container) + .2px) solid var(--color-primary);
   color: var(--color-primary);
 
   &--interactive {
     &:enabled {
-      @include dynamic-hover-press()
+      &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-foreground-inverse);
+      }
+
+      &:active {
+        @include darkenBackground(var(--color-primary), .05);
+        color: var(--color-foreground-inverse);
+      }
     }
   }
 }

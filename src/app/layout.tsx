@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";
 import "@/styles/tokens.scss";
@@ -21,7 +22,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Tooltip.Provider
+          delayDuration={400}
+        >
+          { children }
+        </Tooltip.Provider>
+      </body>
     </html>
   );
 }

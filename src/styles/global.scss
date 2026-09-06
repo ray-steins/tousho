@@ -58,6 +58,8 @@ body {
 body {
   gap: var(--unit-xsm);
   font-family: var(--font-global);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
   
   padding: var(--unit-xsm);
   background: var(--color-background);
