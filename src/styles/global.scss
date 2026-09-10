@@ -75,6 +75,8 @@ body {
   padding: 0;
   margin: 0;
 
+  list-style: none;
+
   &::selection {
     background-color: rgb(from var(--color-primary) r g b / 0.75);
     color: var(--color-foreground-inverse);

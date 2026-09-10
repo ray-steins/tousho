@@ -3,7 +3,7 @@
 .tooltip-content {
   @include floating-overlay;
   @include transition;
-  @include containerDropShadow;
+  @include container-drop-shadow;
 
   border: none;
 

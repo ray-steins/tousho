@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Tooltip } from "radix-ui";
+import { Toast, Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";
 import "@/styles/tokens.scss";
+import React from "react";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,7 +27,12 @@ export default function RootLayout({
         <Tooltip.Provider
           delayDuration={400}
         >
-          { children }
+          <Toast.Provider
+            duration={3200}
+            swipeDirection='right'
+          >
+            { children }
+          </Toast.Provider>
         </Tooltip.Provider>
       </body>
     </html>

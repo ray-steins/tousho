@@ -26,7 +26,7 @@
 	}
 
 	&:focus {
-		@include containerDropShadow;
+		@include container-drop-shadow;
 
 		border-color: var(--color-primary);
 
@@ -40,6 +40,8 @@
 	}
 
   &__close {
+		@include transition;
+
 		all: unset;
     cursor: pointer;
 
@@ -51,7 +53,7 @@
     top: 5px;
     right: 5px;
 
-    color: var(--color-foreground);
+    color: var(--color-muted);
 
     &:hover {
       color: var(--color-primary);

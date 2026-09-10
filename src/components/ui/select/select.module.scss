@@ -10,7 +10,7 @@
 }
 
 .select-content {
-  @include containerDropShadow;
+  @include container-drop-shadow;
   min-width: 200px;
 
   border-radius: var(--border-radius-container);
