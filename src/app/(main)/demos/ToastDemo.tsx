@@ -1,11 +1,10 @@
 'use client'
 
-import { GhostButton, PrimaryButton } from "@/components/ui/button";
-import Toast, { ToastData } from "@/components/ui/toast/Toast"
-import { useState } from "react"
+import { PrimaryButton } from "@/components/ui/button";
+import { ToastData } from "@/components/ui/toast/Toast"
+import Toast from "@/components/ui/toast/Toast";
 
 export default function ToastDemo() {
-  const [count, setCount] = useState(0);
 
   const ToastData: ToastData = {
     title: 'Toast Title'
@@ -13,16 +12,14 @@ export default function ToastDemo() {
 
   return (
     <div>
-      <PrimaryButton onClick={() => setCount((count) => count + 1)}>
-        Click me!
-      </PrimaryButton>
-      {Array.from({ length: count }).map((_, i) => {
-        return (
-          <Toast key={i} data={ToastData}>
-            Lorem ipsum dolor sit amet
-          </Toast>
-        )
-      })}
+      <Toast>
+        <Toast.Trigger
+          data={ToastData}
+          content='Lorem Ipsum'
+        >
+          <PrimaryButton>Click me!</PrimaryButton>
+        </Toast.Trigger>
+      </Toast>
     </div>
   )
 }

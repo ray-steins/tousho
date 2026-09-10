@@ -26,7 +26,7 @@ export const Popover = ({
   return (
     <RadixPopover.Root {...rootProps}>
       <RadixPopover.Trigger asChild>
-        {trigger}
+        { trigger }
       </RadixPopover.Trigger>
 
       <RadixPopover.Portal>
@@ -36,7 +36,7 @@ export const Popover = ({
           sideOffset={sideOffset}
           {...contentProps}
         >
-          {children}
+          { children }
           {showClose && (
             <RadixPopover.Close aria-label="Close" className={style['popover-content__close']}>
               <Cross2Icon />
