@@ -18,7 +18,7 @@ export default function MainPage() {
   const Tab2 = () => (
     <>
       <div style={{padding: 'var(--unit-16px)'}}>
-        <Input label="Password" required/>
+        <Input label="Password" type='password' required/>
       </div>   
     </>
   )
@@ -42,31 +42,31 @@ export default function MainPage() {
   }
 
   const SelectData: GroupedSelectOption = {
-    Fontaine: [
+    'Group 1': [
       {
-        label: 'Furina',
-        value: 'furina',
+        label: 'Option 1',
+        value: 'option-1',
       },
       {
-        label: 'Neuvillette',
-        value: 'neuvillette'
+        label: 'Option 2',
+        value: 'option-2'
       }
     ],
-    Natlan: [
+    'Group 2': [
       {
-        label: 'Mualani',
-        value: 'mualani'
+        label: 'Option 3',
+        value: 'option-3'
       },
       {
-        label: 'Mavuika',
-        value: 'mavuika'
+        label: 'Option 4',
+        value: 'option-4'
       }
     ]
   }
 
   const SelectTrigger = {
     label: 'Characters',
-    placeholder: 'Select a character...'
+    placeholder: 'Select an option...'
   }
 
   return (
