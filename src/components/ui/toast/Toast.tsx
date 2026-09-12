@@ -22,18 +22,18 @@ interface ToastAction {
 
 export type ToastData = {
   title: React.ReactNode,
-  action?: ToastAction,
+  content: React.ReactNode,
+  action?: ToastAction
 }
 
 type ToastEntry = {
   id: string;
-  data: ToastData;
-  content: React.ReactNode;
+  data: ToastData
 }
 
 type ToastContextValue = {
   toasts: ToastEntry[];
-  addToast: (entry: Omit<ToastEntry, 'id'>) => void;
+  addToast: (data: ToastData) => void;
   removeToast: (id: string) => void;
 }
 
@@ -41,15 +41,9 @@ type ToastProps = ComponentPropsWithoutRef<typeof RadixToast.Root> & {
   entry: ToastEntry,
 }
 
-type TriggerProps = {
-  data: ToastData,
-  content?: React.ReactNode,
-  children: React.ReactNode
-}
-
 const ToastContext = createContext<ToastContextValue | null>(null);
 
-function useToastContext() {
+export function useToastContext() {
   const ctx = useContext(ToastContext);
   if (!ctx) {
     throw new Error('Toast components must be used inside of <Toast>')
@@ -62,7 +56,7 @@ function ToastComponent({
   entry,
   ...props
 }: ToastProps) {
-  const { data, content } = entry;
+  const { title, content, action } = entry.data;
 
   return (
     <>
@@ -72,7 +66,7 @@ function ToastComponent({
           className={style['toast-root__title']}
         >
           <div>
-            { data.title }
+            { title }
           </div>
         </RadixToast.Title>
         <RadixToast.Description 
@@ -83,16 +77,16 @@ function ToastComponent({
             { content }
           </div>
         </RadixToast.Description>
-        {data.action && (
+        {action && (
           <RadixToast.Action 
-            altText={data.action.altText}
+            altText={action.altText}
             className={style['toast-root__action']}
             asChild
           >
-            { data.action.component }
+            { action.component }
           </RadixToast.Action>
         )}
-        {!data.action && (
+        {!action && (
           <RadixToast.Close className={style['toast-root__close']} asChild>
             <Cross2Icon />
           </RadixToast.Close>
@@ -102,38 +96,16 @@ function ToastComponent({
   )
 }
 
-function Trigger({
-  data,
-  content,
-  children
-}: TriggerProps) {
-  const { addToast } = useToastContext();
-
-  if (!isValidElement(children)) {
-    return <>{ children }</>;
-  }
-
-  const child = children as ReactElement<{ onClick?: React.MouseEventHandler<HTMLElement> }>;
-
-  return cloneElement(child, {
-    onClick: (event: React.MouseEvent<HTMLElement>) => {
-      child.props.onClick?.(event);
-
-      addToast({ data, content });
-    },
-  });
-}
-
-export default function Toast({
+export function ToastProvider({
   children
 }: {
   children: React.ReactNode
 }) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
 
-  const addToast = useCallback((entry: Omit<ToastEntry, 'id'>) => {
+  const addToast = useCallback((data: ToastData) => {
     const id = crypto.randomUUID();
-    setToasts((prev) => [...prev, { ...entry, id }]);
+    setToasts((prev) => [...prev, { data, id }]);
   }, []);
 
   const removeToast = useCallback((id: string) => {
@@ -141,7 +113,23 @@ export default function Toast({
   }, []);
 
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <>
+      <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+        { children }
+      </ToastContext.Provider>
+    </>
+  )
+}
+
+export default function Toast({
+  children
+}: {
+  children: React.ReactNode
+}) {
+  const { toasts, removeToast } = useToastContext();
+
+  return (
+    <>
       { children }
 
       {toasts.map((entry) => (
@@ -153,8 +141,6 @@ export default function Toast({
       ))}
 
       <RadixToast.Viewport className={style['toast-viewport']} />
-    </ToastContext.Provider>
+    </>
   );
 }
-
-Toast.Trigger = Trigger;
