@@ -6,6 +6,7 @@ import "@/styles/global.scss";
 import "@/styles/tokens.scss";
 import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
+import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,11 +33,15 @@ export default function RootLayout({
             duration={3200}
             swipeDirection='right'
           >
-            <ToastProvider>
-              <Toast>
-                { children }
-              </Toast>
-            </ToastProvider>
+            <AlertDialogProvider>
+              <ToastProvider>
+                <AlertDialog>
+                  <Toast>
+                    { children }
+                  </Toast>
+                </AlertDialog>
+              </ToastProvider>
+            </AlertDialogProvider>
           </RadixToast.Provider>
         </Tooltip.Provider>
       </body>

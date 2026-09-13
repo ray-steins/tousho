@@ -14,5 +14,11 @@ export const TOAST_MESSAGES = {
       title: 'Submission Failed',
       description: 'There was a problem submitting your form'
     }
+  },
+  alertDialogDemo: {
+    message: {
+      title: 'Alert Dialog Demo',
+      description: 'Confirm successful'
+    }
   }
 } as const;

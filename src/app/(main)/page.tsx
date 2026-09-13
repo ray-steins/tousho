@@ -5,6 +5,7 @@ import { Popover } from "@/components/ui/popover/Popover";
 import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
 import ToastDemo from "./demos/ToastDemo";
 import FormDemo from "./demos/Form";
+import AlertDialogDemo from "./demos/AlertDialog";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -121,6 +122,7 @@ export default function MainPage() {
       </div>
       <ToastDemo />
       <FormDemo />
+      <AlertDialogDemo />
     </div>
   )
 }

@@ -30,6 +30,7 @@
   --font-size-xsm: .75rem;
   --font-size-semi-xsm: .85rem;
   --font-size-sm: .9rem;
+  --font-size-semi-m: 1rem;
   --font-size-m: 1.15rem;
   --font-size-semi-l: 1.30rem;
   --font-size-l: 1.40rem;
@@ -58,7 +59,7 @@ body {
 body {
   gap: var(--unit-xsm);
   font-family: var(--font-global);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-semi-m);
   font-weight: var(--font-weight-light);
   
   padding: var(--unit-xsm);

@@ -65,3 +65,8 @@
     background-color: oklch(from $color calc(l - $press-i) c h);
   } 
 }
+
+@mixin dark-background-blur {
+  background-color: #02020241;
+  backdrop-filter: blur(4px);  
+}

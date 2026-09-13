@@ -1,0 +1,34 @@
+@use '../../../styles/abstracts/index.scss' as *;
+
+.overlay {
+  @include dark-background-blur;
+  @include full-center;
+
+	position: fixed;
+	inset: 0;
+
+  &__content {
+    @include container;
+    @include container-drop-shadow;
+    @include flex-column(var(--unit-32px));
+
+    width: 90vw;
+    max-width: 500px;
+    max-height: 85vh;
+
+    &__details {
+      @include flex-column(var(--unit-16px));
+
+      &__title {
+        font-size: var(--font-size-semi-l);
+      }
+    }
+
+    &__buttons {
+      display: flex;
+      gap: var(--unit-16px);
+
+      justify-content: flex-end;
+    }    
+  }
+}
