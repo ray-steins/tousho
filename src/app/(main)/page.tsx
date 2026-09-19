@@ -8,7 +8,7 @@ import ToastDemo from "./demos/ToastDemo";
 import FormDemo from "./demos/Form";
 import AlertDialogDemo from "./demos/AlertDialog";
 import DialogDemo from "./demos/Dialog";
-import Tooltip from "@/components/ui/tooltip/Tooltip";
+import Tooltip from "@/components/ui/tooltip/tooltip";
 
 export default function MainPage() {
   const Tab1 = () => (
