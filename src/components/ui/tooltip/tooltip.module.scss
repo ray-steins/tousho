@@ -5,7 +5,12 @@
   @include transition;
   @include container-drop-shadow;
 
-  border: none;
+	padding: var(--unit-12px);
+
+	border: none;
+
+	color: var(--color-mute-partial);
+	font-size: var(--font-size-sm);	
 
 	will-change: transform, opacity;
 	&[data-state="delayed-open"][data-side="top"] {
@@ -21,11 +26,7 @@
 		animation-name: slideRightAndFade;
 	}
 
-  * {
-    font-size: var(--font-size-xsm);
-  }
-
   &__arrow {
-    fill: var(--color-background-container)
+    fill: var(--color-background-container);
   }
 }

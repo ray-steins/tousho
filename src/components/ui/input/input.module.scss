@@ -9,7 +9,7 @@
 
   &__label {
     font-size: var(--font-size-sm);
-    color: var(--color-mute-partial);
+    color: var(--color-mute-half);
   }
 
   &:has(.wrapper__input:focus) &__label {

@@ -27,7 +27,7 @@
   @include flex-column(var(--unit-2px));
 
   &__label {
-    color: var(--color-mute-partial);
+    color: var(--color-mute-half);
 
     font-size: var(--font-size-xsm);
     font-weight: var(--font-weight-medium);

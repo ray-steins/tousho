@@ -35,6 +35,8 @@ export const Popover = ({
           className={`${style['popover-content']} ${className || ''}`}
           sideOffset={sideOffset}
           {...contentProps}
+
+          onPointerMove={(e) => e.stopPropagation()}
         >
           <div className={style['popover-content__contents']}>
             { children }

@@ -8,6 +8,7 @@ import ToastDemo from "./demos/ToastDemo";
 import FormDemo from "./demos/Form";
 import AlertDialogDemo from "./demos/AlertDialog";
 import DialogDemo from "./demos/Dialog";
+import Tooltip from "@/components/ui/tooltip/Tooltip";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -81,7 +82,9 @@ export default function MainPage() {
         gap: 'var(--unit-16px)',
       }}>
         <Popover trigger={
-          <PrimaryButton>Primary</PrimaryButton>
+          <Tooltip text='Primary Button'>
+            <PrimaryButton>Primary</PrimaryButton>
+          </Tooltip>
         }>
           <div>
             <h4>Primary Button</h4>
@@ -91,7 +94,9 @@ export default function MainPage() {
           </div>
         </Popover>
         <Popover trigger={
-          <GhostButton>Ghost</GhostButton>
+          <Tooltip text='Ghost Button'>
+            <GhostButton>Ghost</GhostButton>
+          </Tooltip>
         }>
           <div>
             <h4>Ghost Button</h4>
@@ -100,7 +105,11 @@ export default function MainPage() {
             </p>
           </div>
         </Popover>
-        <Popover trigger={<BlankButton>Blank</BlankButton>}>
+        <Popover trigger={
+          <Tooltip text='Blank Button'>
+            <BlankButton>Blank</BlankButton>
+          </Tooltip>
+        }>
           <div>
             <h4>Blank Button</h4>
             <p>

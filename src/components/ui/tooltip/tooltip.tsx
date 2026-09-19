@@ -22,8 +22,8 @@ export default function Tooltip({
   return (
     <>
       <RadixTooltip.Root>
-        <RadixTooltip.Trigger asChild ref={ref} {...props}>
-          {children}
+        <RadixTooltip.Trigger asChild ref={ ref } { ...props }>
+          { children }
         </RadixTooltip.Trigger>
         <RadixTooltip.Portal>
           <RadixTooltip.Content 
@@ -32,7 +32,7 @@ export default function Tooltip({
 
             {...contentProps}
           >
-            {text}
+            { text }
             <RadixTooltip.Arrow className={style['tooltip-content__arrow']} />
           </RadixTooltip.Content>
         </RadixTooltip.Portal>
