@@ -20,5 +20,11 @@ export const TOAST_MESSAGES = {
       title: 'Alert Dialog Demo',
       description: 'Confirm successful'
     }
+  },
+  dialogDemo: {
+    message: {
+      title: 'Dialog Demo',
+      description: 'Folder created sucessfuly'
+    }
   }
 } as const;

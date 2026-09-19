@@ -36,7 +36,9 @@ export const Popover = ({
           sideOffset={sideOffset}
           {...contentProps}
         >
-          { children }
+          <div className={style['popover-content__contents']}>
+            { children }
+          </div>
           {showClose && (
             <RadixPopover.Close aria-label="Close" className={style['popover-content__close']}>
               <Cross2Icon />

@@ -7,6 +7,7 @@ import "@/styles/tokens.scss";
 import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
+import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,13 +35,17 @@ export default function RootLayout({
             swipeDirection='right'
           >
             <AlertDialogProvider>
-              <ToastProvider>
-                <AlertDialog>
-                  <Toast>
-                    { children }
-                  </Toast>
-                </AlertDialog>
-              </ToastProvider>
+              <DialogProvider>
+                <ToastProvider>
+                  <AlertDialog>
+                    <Dialog>
+                      <Toast>
+                        { children }
+                      </Toast>
+                    </Dialog>
+                  </AlertDialog>
+                </ToastProvider>
+              </DialogProvider>
             </AlertDialogProvider>
           </RadixToast.Provider>
         </Tooltip.Provider>

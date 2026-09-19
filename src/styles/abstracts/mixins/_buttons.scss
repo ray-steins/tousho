@@ -57,3 +57,27 @@
   outline: none;
   color: var(--color-foreground);  
 }
+
+@mixin close-button($padding: var(--unit-16px)) {
+  all: unset;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  top: $padding;
+  right: $padding;
+  left:auto;
+
+  color: var(--color-mute-partial);
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  &:active {
+    color: var(--color-mute);
+  }
+}

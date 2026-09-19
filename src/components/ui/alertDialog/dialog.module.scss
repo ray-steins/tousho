@@ -10,25 +10,34 @@
   &__content {
     @include container;
     @include container-drop-shadow;
-    @include flex-column(var(--unit-32px));
+
+    position: relative;
 
     width: 90vw;
     max-width: 500px;
     max-height: 85vh;
 
-    &__details {
-      @include flex-column(var(--unit-16px));
+    &__contents {
+      @include flex-column(var(--unit-24px));
+      
+      &__details {
+        @include flex-column(var(--unit-8px));
 
-      &__title {
-        font-size: var(--font-size-semi-l);
+        &__title {
+          font-size: var(--font-size-semi-l);
+        }
       }
+
+      &__buttons {
+        display: flex;
+        gap: var(--unit-16px);
+
+        justify-content: flex-end;
+      }   
     }
-
-    &__buttons {
-      display: flex;
-      gap: var(--unit-16px);
-
-      justify-content: flex-end;
-    }    
   }
+}
+
+.close-button {
+  @include close-button;
 }

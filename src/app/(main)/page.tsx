@@ -3,9 +3,11 @@ import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button"
 import { Input } from "@/components/ui/input/Input";
 import { Popover } from "@/components/ui/popover/Popover";
 import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
+
 import ToastDemo from "./demos/ToastDemo";
 import FormDemo from "./demos/Form";
 import AlertDialogDemo from "./demos/AlertDialog";
+import DialogDemo from "./demos/Dialog";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -123,6 +125,7 @@ export default function MainPage() {
       <ToastDemo />
       <FormDemo />
       <AlertDialogDemo />
+      <DialogDemo />
     </div>
   )
 }

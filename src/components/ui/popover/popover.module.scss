@@ -4,13 +4,13 @@
 	@include floating-overlay;
 	@include transition;
 
+	position: relative;
+
   max-width: 360px;
 	width: max-content;
 	min-width: 240px;
 
   max-height: 400px;
-
-	overflow-y: auto;
 
 	&[data-state="open"][data-side="top"] {
 		animation-name: slideDownAndFade;
@@ -35,32 +35,17 @@
 		}
 	}
 
+	&__contents {
+		@include full-size;
+
+		overflow-y: auto;
+	}
+
 	&__arrow {
 		fill: var(--color-border);
 	}
 
   &__close {
-		@include transition;
-
-		all: unset;
-    cursor: pointer;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    position: absolute;
-    top: 5px;
-    right: 5px;
-
-    color: var(--color-muted);
-
-    &:hover {
-      color: var(--color-primary);
-    }
-
-    &:active {
-      color: var(--color-mute);
-    }
+		@include close-button;
   }
 }

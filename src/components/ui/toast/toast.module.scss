@@ -72,25 +72,6 @@
 	}
 
   &__close {
-		all: unset;
-    cursor: pointer;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    position: absolute;
-    top: 12px;
-    right: 12px;
-
-    color: var(--color-mute-partial);
-
-    &:hover {
-      color: var(--color-primary);
-    }
-
-    &:active {
-      color: var(--color-mute);
-    }
+		@include close-button(var(--unit-12px));
   }	
 }
