@@ -8,6 +8,7 @@ import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
+import Dropdown, { DropdownProvider } from "@/components/ui/dropdown/dropdown";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,13 +38,17 @@ export default function RootLayout({
             <AlertDialogProvider>
               <DialogProvider>
                 <ToastProvider>
-                  <AlertDialog>
-                    <Dialog>
-                      <Toast>
-                        { children }
-                      </Toast>
-                    </Dialog>
-                  </AlertDialog>
+                  <DropdownProvider>
+                    <AlertDialog>
+                      <Dialog>
+                        <Toast>
+                          <Dropdown>
+                            { children }
+                          </Dropdown>
+                        </Toast>
+                      </Dialog>
+                    </AlertDialog>
+                  </DropdownProvider>
                 </ToastProvider>
               </DialogProvider>
             </AlertDialogProvider>
