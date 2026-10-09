@@ -1,10 +1,15 @@
 'use client';
 
+import { PrimaryButton } from "../button";
 import { DropdownMenu as RadixDropdown } from "radix-ui";
 import { createContext, useContext, useState } from "react";
 
+import style from './dropdown.module.scss';
+import { ChevronRightIcon } from "@radix-ui/react-icons";
+
 type DropdownItem = (DropdownActionItem | DropdownSubItem) & {
   label: string
+  props?: React.ComponentPropsWithoutRef<typeof RadixDropdown.Item>
 }
 
 type DropdownActionItem = {
@@ -16,37 +21,21 @@ type DropdownSubItem = {
   action?: never
 }
 
-type DropdownContextType = {
-  isOpen: boolean,
-  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
-  data: DropdownConfig | null,
-  openDropdown: (config: DropdownConfig) => void,
-  closeDropdown: () => void,
-}
-
 export type DropdownConfig = Record<string, DropdownItem>;
-
-const DropdownContext = createContext<DropdownContextType | null>(null);
-
-export function useDropdownContext() {
-  const ctx = useContext(DropdownContext);
-  if (!ctx) {
-    throw new Error('Dropdown must be used inside <Dropdown>');
-  }
-
-  return ctx;
-}
 
 function DropdownItem({ data }: { data: DropdownItem }) {
   if (data.items) {
     return (
       <RadixDropdown.Sub>
-        <RadixDropdown.SubTrigger>
-          {data.label}
+        <RadixDropdown.SubTrigger className={style['sub-trigger']}>
+          <span>{ data.label }</span>
+          <div className={style['sub-trigger__right-slot']}>
+            <ChevronRightIcon />
+          </div>
         </RadixDropdown.SubTrigger>
 
         <RadixDropdown.Portal>
-          <RadixDropdown.SubContent>
+          <RadixDropdown.SubContent className={style['content']}>
             {Object.values(data.items).map((item, i) => (
               <DropdownItem
                 key={`${item.label}${i}`}
@@ -60,55 +49,50 @@ function DropdownItem({ data }: { data: DropdownItem }) {
   }
 
   return (
-    <RadixDropdown.Item onClick={data.action}>
-      {data.label}
+    <RadixDropdown.Item     
+      onClick={data.action}
+      className={style['item']}
+
+      {...data.props}
+    >
+      { data.label }
     </RadixDropdown.Item>
   );
 }
 
-export function DropdownProvider({ children }: { children: React.ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [dropdownData, setDropdownData] = useState<DropdownConfig | null>(null);
-
-  const open = (newData: DropdownConfig) => {
-    setDropdownData(newData);
-    setIsOpen(true);
-  }
-  const close = () => {
-    setIsOpen(false);
-  }
-
+function Trigger({ children }: { children: React.ReactNode }) {
   return (
-    <DropdownContext.Provider value={{
-      openDropdown: open,
-      closeDropdown: close,
-      data: dropdownData,
-      isOpen,
-      setIsOpen
-    }}>
+    <RadixDropdown.Trigger asChild>
       { children }
-    </DropdownContext.Provider>
+    </RadixDropdown.Trigger>
   )
 }
-
-export default function Dropdown({ children }: { children: React.ReactNode }) {
-  const { isOpen, setIsOpen, data } = useDropdownContext();
-
+ 
+export default function Dropdown({
+  children,
+  config
+}: {
+  children: React.ReactNode,
+  config: DropdownConfig
+}) {
   return (
-    <>
-      { children }
-    
-      <RadixDropdown.Root open={isOpen} onOpenChange={setIsOpen}>
+    <>  
+      <RadixDropdown.Root>
+        { children }
+        
         <RadixDropdown.Portal>
-          <RadixDropdown.Content>
-            {data
-              ? Object.values(data).map((v, i) => (
+          <RadixDropdown.Content className={style['content']} sideOffset={6}>
+            {config
+              ? Object.values(config).map((v, i) => (
                   <DropdownItem key={`${v.label}${i}`} data={v} />
                 ))
               : null}
+            <RadixDropdown.Arrow className={style['arrow']}/>
           </RadixDropdown.Content>
         </RadixDropdown.Portal>
       </RadixDropdown.Root>
     </>
   )
 }
+
+Dropdown.Trigger = Trigger;
