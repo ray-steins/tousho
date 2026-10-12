@@ -1,8 +1,10 @@
-import { Tab, TabProps } from "@/components/contianers/tab/Tab";
+import { Tab } from "@/components/contianers/tab/Tab";
 import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input/Input";
 import { Popover } from "@/components/ui/popover/Popover";
 import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
+
+import { TabProps } from "@/types/Tab";
 
 import ToastDemo from "./demos/ToastDemo";
 import FormDemo from "./demos/Form";

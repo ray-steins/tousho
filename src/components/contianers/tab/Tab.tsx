@@ -1,35 +1,14 @@
 'use client'
 
-import { neutralizeString } from "@/lib/utils/stringUtils";
-import { CSSProperties, Fragment, useState } from "react"
-import { Tabs } from 'radix-ui';
+import { TabStyleTypes, TabStyleTypesSlugs, TabProps, TabStyles } from "@/types/Tab";
 
-import style from './tab.module.scss';
+import { neutralizeString } from "@/lib/utils/stringUtils";
+
+import { CSSProperties, Fragment, useState } from "react";
+import { Tabs } from 'radix-ui';
 import { TabsList } from "radix-ui/tabs";
 
-type TabStyles = {
-  root?: TabStyleTypes,
-  list?: TabStyleTypes,
-}
-
-type TabStyleTypes = CSSProperties | string | undefined;
-type TabStyleTypesSlugs = 'css' | 'class' | undefined; 
-
-export type TabProps = {
-  label: string,
-  tabs: {
-    name: string,
-    component: React.ReactNode,
-    force?: boolean
-  }[],
-  styles?: TabStyles
-}
-
-function getFirstTabValue(data: TabProps): string | undefined {
-  const firstTab = data.tabs[0];
-
-  return firstTab ? neutralizeString(firstTab.name) : undefined;
-}
+import style from './tab.module.scss';
 
 function getStyleType(value: TabStyleTypes): TabStyleTypesSlugs {
   if (!value) return;
@@ -38,9 +17,9 @@ function getStyleType(value: TabStyleTypes): TabStyleTypesSlugs {
 
 export function Tab({ data }: { data: TabProps }) {
   const tabs = data.tabs;
-  const defaultTabValue = getFirstTabValue(data);
+  const firstTab = neutralizeString(tabs[0].name);
 
-  const [active, setActive] = useState(defaultTabValue);
+  const [active, setActive] = useState(firstTab);
 
   const styleTypes: Record<keyof TabStyles, TabStyleTypesSlugs> = {
     root: getStyleType(data.styles?.root),
@@ -103,49 +82,6 @@ export function Tab({ data }: { data: TabProps }) {
             )
           })}          
         </Fragment>
-        {/* {dataValues.map((v, i) => {
-          return (
-            <Fragment key={`${v.label}-${i}`}>
-              <Tabs.List 
-                key={`${v.label}-${i}`} 
-                aria-label={v.label}
-
-                className={style['tab-trigger-list']}
-              >
-                {v.data.map((data, i) => {
-                  return (
-                    <Tabs.Trigger 
-                      key={`${data.name}-${i}`}
-
-                      value={neutralizeString(data.name)}
-                      className={style['tab-trigger']}
-                    >
-                      { data.name }
-                    </Tabs.Trigger>
-                  )
-                })}
-              </Tabs.List>
-              {v.data.map((data, i) => {
-                const neutralizedValue = neutralizeString(data.name);
-
-                return (
-                  <Tabs.Content 
-                    key={`${data.name}-${i}`} 
-                    value={neutralizedValue}
-
-                    className={style['tab-content']}
-                    {...(data.force && { 
-                      forceMount: true,
-                      style: {display: `${active === neutralizedValue ? 'block' : 'none'}`}
-                    })}
-                  >
-                    { data.component }
-                  </Tabs.Content>
-                )
-              })}
-            </Fragment>
-          )
-        })} */}
       </Tabs.Root>
     </>
   )
