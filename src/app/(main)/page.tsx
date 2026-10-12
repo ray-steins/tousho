@@ -29,21 +29,19 @@ export default function MainPage() {
   )
 
   const TabData: TabProps = {
-    account: {
-      label: 'account',
-      data: [
-        {
-          name: 'Point 1',
-          component: <Tab1 />,
-          force: true,
-        },
-        {
-          name: 'Point 2',
-          component: <Tab2 />,
-          force: true,
-        }
-      ]
-    }
+    label: 'account',
+    tabs: [
+      {
+        name: 'Name',
+        component: <Tab1 />,
+        force: true,
+      },
+      {
+        name: 'Password',
+        component: <Tab2 />,
+        force: true,
+      }
+    ],
   }
 
   const SelectData: GroupedSelectOption = {
