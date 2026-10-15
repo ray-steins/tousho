@@ -1,9 +1,9 @@
 :root {
-  --opacity-mute: 0.1;
-  --opacity-mute-partial: 0.75;
   --opacity-disabled: 0.4;
 
   --hover-press-step: 0.08;
-  --opacity-hover: 0.15;
+  --opacity-hover: 0.1;
   --opacity-pressed: calc(var(--opacity-hover) + var(--hover-press-step));
+
+  --opacity-darker-hover: calc(var(--opacity-hover) + .2);
 }

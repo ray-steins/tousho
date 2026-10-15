@@ -2,15 +2,22 @@
 
 @layer components {
   .wrapper {
-    @include flex-column(var(--unit-4px));
+    --input-item-gap: var(--unit-4px);
+
+    --input-label-font-size: var(--font-size-sm);
+    --input-label-font-weight: var(--font-weight-light);
+    --input-label-color: var(--color-mute-half);
+
+    @include flex-column(var(--input-item-gap));
     
     * {
       @include transition;
     }
 
     &__label {
-      font-size: var(--font-size-sm);
-      color: var(--color-mute-half);
+      font-size: var(--input-label-font-size);
+      font-weight: var(--input-label-font-weight);
+      color: var(--input-label-color);
     }
 
     &:has(.wrapper__input:focus) &__label {

@@ -2,13 +2,28 @@
 
 @layer components {
   .overlay {
+    --dialog-overlay-padding: var(--unit-32px);
+
+    --dialog-container-padding: var(--unit-24px);
+    --dialog-container-width: 90vw;
+    --dialog-container-max-width: 500px;
+    --dialog-container-max-height: 85vh;
+
+    --dialog-contents-gap: var(--unit-24px);
+    
+    --dialog-details-container-gap: var(--unit-8px);
+
+    --dialog-title-size: var(--font-size-semi-l);
+
+    --dialog-buttons-gap: var(--unit-16px);
+
     @include dark-background-blur;
     @include full-center;
 
     position: fixed;
     inset: 0;
 
-    padding: var(--unit-32px);
+    padding: var(--dialog-overlay-padding);
 
     overflow: auto;
 
@@ -17,34 +32,32 @@
 
     z-index: 99;
 
-    &__content {
+    &__container {
       @include container;
-      @include container-drop-shadow;
 
-      padding: var(--unit-24px);
+      padding: var(--dialog-container-padding);
 
       position: relative;
-
-      width: 90vw;
-      max-width: 500px;
-      max-height: 85vh;
-
       margin: auto;
 
+      width: var(--dialog-container-width);
+      max-width: var(--dialog-container-max-width);
+      max-height: var(--dialog-container-max-height);
+
       &__contents {
-        @include flex-column(var(--unit-24px));
+        @include flex-column(var(--dialog-contents-gap));
         
         &__details {
-          @include flex-column(var(--unit-8px));
+          @include flex-column(var(--dialog-details-container-gap));
 
           &__title {
-            font-size: var(--font-size-semi-l);
+            font-size: var(--dialog-title-size);
           }
         }
 
         &__buttons {
           display: flex;
-          gap: var(--unit-16px);
+          gap: var(--dialog-buttons-gap);
 
           justify-content: flex-end;
         }   

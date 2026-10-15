@@ -12,17 +12,15 @@
   }
 
   .select-content {
-    @include container-drop-shadow;
+    @include floating-overlay(true);
 
     min-width: 200px;
 
-    border-radius: var(--border-radius-container);
+    border-radius: var(--container-border-radius);
     background-color: var(--color-background-container);
 
     &__viewport {
       @include flex-column(var(--unit-8px));
-
-      padding: var(--unit-8px);
     }
   }
 

@@ -2,14 +2,15 @@
 
 @layer components {
   .content {
-    @include container;
-    @include container-drop-shadow;
+    --group-label-color: var(--color-mute-half);
+    --group-label-font-size: var(--font-size-xsm);
+    --group-label-font-weight: var(--font-weight-medium);
 
+    @include floating-overlay(true);
     @include flex-column(var(--unit-8px));
 
     border: none;
-
-    padding: var(--unit-8px);
+    border-radius: var(--ui-border-radius);
 
     &[data-side="top"] {
       animation-name: slideDownAndFade;
@@ -29,10 +30,10 @@
     @include flex-column(var(--unit-2px));
 
     &__label {
-      color: var(--color-mute-half);
+      color: var(--group-label-color);
 
-      font-size: var(--font-size-xsm);
-      font-weight: var(--font-weight-medium); 
+      font-size: var(--group-label-font-size);
+      font-weight: var(--group-label-font-weight); 
     }
   }
 

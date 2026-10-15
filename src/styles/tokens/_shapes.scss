@@ -1,6 +1,10 @@
 :root {
-  --border-size-container: 1.5px;
-  --border-radius-container: 8px;
-  
-  --border-container: var(--border-size-container) solid var(--color-border);
+  --border-size: 1.5px;
+  --border-container: var(--border-size) solid var(--color-border);
+
+  --container-drop-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
+  --container-border-radius: 8px;
+
+  --ui-drop-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
+  --ui-border-radius: 8px;
 }

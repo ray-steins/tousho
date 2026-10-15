@@ -2,16 +2,19 @@
 
 @layer components {
   .tab-root {
-    --trigger-list-gap: 0;
+    --tab-trigger-list-gap: 0;
+    --tab-trigger-font-size: var(--font-size-sm);
 
-    --trigger-color: var(--color-mute-half);
-    --trigger-padding-bottom: var(--unit-4px);
-    --trigger-font-size: var(--font-size-sm);
-    --trigger-border-radius: 0;
+    --tab-trigger-color: var(--color-mute-half);
+    --tab-trigger-padding-bottom: var(--unit-4px);
+    --tab-trigger-font-size: var(--font-size-sm);
+    --tab-trigger-border-radius: 0;
+
+    --tab-trigger-active-color: var(--color-primary);
 
     .tab-trigger-list {
       display: flex;
-      gap: var(--trigger-list-gap);
+      gap: var(--tab-trigger-list-gap);
 
       flex-shrink: 0;
     }
@@ -20,26 +23,26 @@
       @include button;
       @include blank-button;
 
-      padding-bottom: var(--trigger-padding-bottom);
+      padding-bottom: var(--tab-trigger-padding-bottom);
 
-      color: var(--trigger-color);
+      color: var(--tab-trigger-color);
       border-radius: 0;
 
       transition: var(--transition-speed-quick) var(--transition-timing);
-      border-bottom: var(--border-size-container) solid transparent;
+      border-bottom: var(--border-size) solid transparent;
 
-      font-size: var(--font-size-sm);
+      font-size: var(--tab-trigger-font-size);
 
       &:hover {
         @include darken-colormix(
           $property: color,
-          $color: var(--trigger-color)
+          $color: var(--tab-trigger-color)
         );
       }
 
       &[aria-selected='true'] {
-        color: var(--color-primary);
-        border-color: var(--color-primary);
+        color: var(--tab-trigger-active-color);
+        border-color: var(--tab-trigger-active-color);
       }
     }
 

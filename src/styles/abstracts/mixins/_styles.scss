@@ -1,29 +1,46 @@
 @use './utilities' as *;
 
 @mixin container {
+  --container-padding: var(--unit-16px);
+
   background-color: var(--color-background-container);
   border: var(--border-container);
-  border-radius: var(--border-radius-container);
+  border-radius: var(--container-border-radius);
 
-  padding: var(--unit-16px);
+  padding: var(--container-padding);
 }
 
 @mixin input-style {
+  --input-padding: var(--unit-8px);
+  --input-border-radius: 4px;
+
   border: none;
-  outline: 1.5px solid var(--color-border);
+  outline: var(--border-container);
 
-  padding: var(--unit-8px);
+  padding: var(--input-padding);
 
-  font-family: var(--font-inter);
-
-  border-radius: 4px;  
+  border-radius: var(--input-border-radius);  
 }
 
 @mixin option-item($highlight-color: var(--color-primary)) {
+  --option-item-left-padding: var(--unit-20px);
+  --option-item-right-padding: var(--unit-32px);
+  --option-item-vertical-padding: var(--unit-4px);
+
+  --option-item-base-foreground: var(--color-mute-half);
+  --option-item-highlight-foreground: var(--color-foreground);
+
+  --option-item-border-radius: 6px;
+
+  --option-item-font-size: var(--font-size-sm);
+
   @include transition;
 
-  @include horizontal-padding(var(--unit-20px), var(--unit-32px));
-  @include vertical-padding(var(--unit-4px));
+  @include horizontal-padding(
+    var(--option-item-left-padding), 
+    var(--option-item-right-padding)
+  );
+  @include vertical-padding(var(--option-item-vertical-padding));
 
   display: flex;
   align-items: center;
@@ -32,32 +49,42 @@
 
   user-select: none;
 
-  color: var(--color-mute-half);
-  border-radius: calc(var(--border-radius-container) - 2px);
+  color: var(--option-item-base-foreground);
+  border-radius: var(--option-item-border-radius);
 
-  font-size: var(--font-size-sm);
+  font-size: var(--option-item-font-size);
 
   &[data-disabled] {
-    color: var(--color-foreground);
+    color: var(--option-item-base-foreground);
     pointer-events: none;
   }
   
   &[data-highlighted]:not([data-state='checked']) {
     outline: none;
 
-    background-color: rgb(from $highlight-color r g b / 0.45);
+    color: var(--option-item-highlight-foreground);
+    background-color: rgb(from $highlight-color r g b / var(--opacity-darker-hover));
   }
 }
 
-@mixin floating-overlay {
+@mixin floating-overlay($menu: false) {
+	@include transition;
+
+  @if $menu {
+    --floating-overlay-padding: var(--unit-8px);
+  } @else {
+    --floating-overlay-padding: var(--unit-16px);
+  }
+
   background-color: var(--color-background-container);
+  box-shadow: var(--ui-drop-shadow);
   
   border: var(--border-container);
-  border-radius: var(--border-radius-container);
+  border-radius: var(--ui-border-radius);
 
-  padding: var(--unit-16px);
+  padding: var(--floating-overlay-padding);
 
-  animation-duration: var(--transition-speed);
+  animation-duration: var(--transition-speed-quick);
 	animation-timing-function: var(--transition-timing);
 	will-change: transform, opacity;
 }

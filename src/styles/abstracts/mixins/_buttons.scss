@@ -43,7 +43,7 @@
 
 @mixin ghost-button {
   background-color: transparent;
-  border: calc(var(--border-size-container) + .2px) solid var(--color-primary);
+  border: calc(var(--border-size) + .2px) solid var(--color-primary);
   color: var(--color-primary);
 
   &--interactive {

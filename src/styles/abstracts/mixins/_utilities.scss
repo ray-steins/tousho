@@ -35,10 +35,6 @@
   height: 100%;
 }
 
-@mixin container-drop-shadow {
-  box-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
-}
-
 @mixin vertical-padding($top, $bottom: $top) {
   padding-top: $top;
   padding-bottom: $bottom;
