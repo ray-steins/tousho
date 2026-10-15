@@ -1,8 +1,10 @@
-@use '../../../styles/abstracts/index.scss' as *;
+@use '../../../styles/abstracts/index' as *;
 
 @layer components {
   .tab-trigger-list {
     display: flex;
+    gap: var(--unit-16px);
+
     flex-shrink: 0;
     border-bottom: 1px solid var(--mauve-6);
   }
@@ -11,10 +13,13 @@
     @include button;
     @include blank-button;
 
+    padding-bottom: var(--unit-4px);
+
     color: var(--color-mute-half);
     border-radius: 0;
 
-    transition: var(--transition-speed) var(--transition-timing);
+    transition: var(--transition-speed-quick) var(--transition-timing);
+    border-bottom: var(--border-size-container) solid transparent;
 
     font-size: var(--font-size-sm);
 
@@ -24,7 +29,7 @@
 
     &[aria-selected='true'] {
       color: var(--color-primary);
-      border-bottom: 2px solid var(--color-primary);
+      border-color: var(--color-primary);
     }
   }
 
@@ -33,4 +38,3 @@
     overflow: scroll;
   }
 }
-
