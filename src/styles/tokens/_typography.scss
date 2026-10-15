@@ -1,0 +1,29 @@
+:root {
+  --font-global: var(--font-inter);
+
+  --font-letter-spacing: -4%;
+
+  // Weights
+  --font-weight-regular: 350;
+
+  --font-weight-extra-light: calc(var(--font-weight-regular) - 200);
+  --font-weight-light: calc(var(--font-weight-regular) - 100);
+  --font-weight-semi-light: calc(var(--font-weight-regular) - 50);
+  --font-weight-medium: calc(var(--font-weight-regular) + 100);
+  --font-weight-semi-bold: calc(var(--font-weight-regular) + 200);
+  --font-weight-bold: calc(var(--font-weight-regular) + 300);
+  --font-weight-semi-black: calc(var(--font-weight-regular) + 400);
+
+  // Sizes
+  --font-size-xxsm: .5rem;
+  --font-size-xsm: .75rem;
+  --font-size-semi-xsm: .85rem;
+  --font-size-sm: .9rem;
+  --font-size-semi-m: 1rem;
+  --font-size-m: 1.15rem;
+  --font-size-semi-l: 1.30rem;
+  --font-size-l: 1.40rem;
+  --font-size-xl: 1.65rem;
+  --font-size-xxl: 1.90rem;
+  --font-size-xxxl: 2.65rem;  
+}

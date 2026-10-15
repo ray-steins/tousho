@@ -3,7 +3,8 @@ import { Inter } from "next/font/google";
 import { Toast as RadixToast, Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";
-import "@/styles/tokens.scss";
+import "@/styles/tokens/index.scss";
+
 import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
