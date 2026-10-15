@@ -9,11 +9,10 @@ body {
 
 body {
   gap: var(--unit-xsm);
-  
+
   font-family: var(--font-global);
   font-size: var(--font-size-semi-m);
   font-weight: var(--font-weight-light);
-  letter-spacing: var(--font-letter-spacing);
   
   padding: var(--unit-xsm);
   background: var(--color-background);
@@ -30,6 +29,8 @@ body {
     margin: 0;
 
     list-style: none;
+
+    letter-spacing: var(--font-letter-spacing);
 
     &::selection {
       background-color: rgb(from var(--color-primary) r g b / 0.75);

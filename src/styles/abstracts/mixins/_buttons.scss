@@ -1,19 +1,28 @@
 @use 'utilities' as *;
 
 @mixin button {
+  --padding-ratio-button: 2;
+  --padding-vertical-button: var(--unit-8px);
+  --padding-horizontal-button: calc(var(--padding-vertical-button) * var(--padding-ratio-button)); 
+  
+  --border-radius-button: 4px;
+
+  --font-size-button: var(--font-size-sm);
+  --font-weight-button: var(--font-weight-medium);
+
   @include transition;
+  
+  @include vertical-padding(var(--padding-vertical-button));
+  @include horizontal-padding(var(--padding-horizontal-button));
 
   cursor: pointer;
   user-select: none;
 
-  border-radius: 4px;
-
   border: none;
-  font-family: var(--font-global);
+  border-radius: var(--border-radius-button);
 
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  padding: var(--unit-8px);  
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
 
   &:disabled {
     opacity: var(--opacity-disabled);
@@ -27,13 +36,13 @@
 
   &--interactive {
     &:enabled {
-      @include dynamic-hover-press(var(--color-primary));
+      @include overlay-hover-press;
     }
   }
 }
 
 @mixin ghost-button {
-  background-color: #00000000;
+  background-color: transparent;
   border: calc(var(--border-size-container) + .2px) solid var(--color-primary);
   color: var(--color-primary);
 
@@ -45,7 +54,6 @@
       }
 
       &:active {
-        @include darkenBackground(var(--color-primary), .05);
         color: var(--color-foreground-inverse);
       }
     }
@@ -53,7 +61,7 @@
 }
 
 @mixin blank-button {
-  background-color: #00000000;
+  background-color: transparent;
   outline: none;
   color: var(--color-foreground);  
 }

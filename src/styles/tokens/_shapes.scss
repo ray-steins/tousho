@@ -1,4 +1,6 @@
 :root {
   --border-size-container: 1.5px;
-  --border-radius-container: 8px;  
+  --border-radius-container: 8px;
+  
+  --border-container: var(--border-size-container) solid var(--color-border);
 }

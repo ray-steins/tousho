@@ -1,40 +1,52 @@
 @use '../../../styles/abstracts/index' as *;
 
 @layer components {
-  .tab-trigger-list {
-    display: flex;
-    gap: var(--unit-16px);
+  .tab-root {
+    --trigger-list-gap: 0;
 
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--mauve-6);
-  }
+    --trigger-color: var(--color-mute-half);
+    --trigger-padding-bottom: var(--unit-4px);
+    --trigger-font-size: var(--font-size-sm);
+    --trigger-border-radius: 0;
 
-  .tab-trigger {
-    @include button;
-    @include blank-button;
+    .tab-trigger-list {
+      display: flex;
+      gap: var(--trigger-list-gap);
 
-    padding-bottom: var(--unit-4px);
-
-    color: var(--color-mute-half);
-    border-radius: 0;
-
-    transition: var(--transition-speed-quick) var(--transition-timing);
-    border-bottom: var(--border-size-container) solid transparent;
-
-    font-size: var(--font-size-sm);
-
-    &:hover {
-      color: var(--color-foreground);
+      flex-shrink: 0;
     }
 
-    &[aria-selected='true'] {
-      color: var(--color-primary);
-      border-color: var(--color-primary);
+    .tab-trigger {
+      @include button;
+      @include blank-button;
+
+      padding-bottom: var(--trigger-padding-bottom);
+
+      color: var(--trigger-color);
+      border-radius: 0;
+
+      transition: var(--transition-speed-quick) var(--transition-timing);
+      border-bottom: var(--border-size-container) solid transparent;
+
+      font-size: var(--font-size-sm);
+
+      &:hover {
+        @include darken-colormix(
+          $property: color,
+          $color: var(--trigger-color)
+        );
+      }
+
+      &[aria-selected='true'] {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+      }
+    }
+
+    .tab-content {
+      height: 100%;
+      overflow: scroll;
     }
   }
 
-  .tab-content {
-    height: 100%;
-    overflow: scroll;
-  }
 }

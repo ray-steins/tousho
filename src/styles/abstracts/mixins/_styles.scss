@@ -2,7 +2,7 @@
 
 @mixin container {
   background-color: var(--color-background-container);
-  border: var(--border-size-container) solid var(--color-border);
+  border: var(--border-container);
   border-radius: var(--border-radius-container);
 
   padding: var(--unit-16px);
@@ -13,7 +13,7 @@
   outline: 1.5px solid var(--color-border);
 
   padding: var(--unit-8px);
-  font-size: var(--font-size-sm);
+
   font-family: var(--font-inter);
 
   border-radius: 4px;  
@@ -46,14 +46,13 @@
     outline: none;
 
     background-color: rgb(from $highlight-color r g b / 0.45);
-    color: var(--color-red);
   }
 }
 
 @mixin floating-overlay {
   background-color: var(--color-background-container);
   
-  border: var(--border-size-container) solid var(--color-border);
+  border: var(--border-container);
   border-radius: var(--border-radius-container);
 
   padding: var(--unit-16px);

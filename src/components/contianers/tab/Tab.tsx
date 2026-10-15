@@ -33,7 +33,7 @@ export function Tab({ data }: { data: TabProps }) {
         value={active} 
         onValueChange={setActive}
 
-        className={`${styleTypes.root === 'class' ? data.styles?.root : ''}`}
+        className={`${style['tab-root']} ${styleTypes.root === 'class' ? data.styles?.root : ''}`}
         style={{
           height: '100%',
           overflow: 'hidden',
