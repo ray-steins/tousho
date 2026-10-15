@@ -1,3 +1,5 @@
+@layer reset, components, overrides;
+
 :root {
   --color-primary: #af38ff;
   --color-background: #fefefe;
@@ -20,12 +22,15 @@
 
   --opacity-disabled: 0.4;
 
-  --font-weight-extra-light: 200;
-  --font-weight-light: 300;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semi-bold: 600;
-  --font-weight-bold: 700;
+  --font-weight-regular: 350;
+
+  --font-weight-extra-light: calc(var(--font-weight-regular) - 200);
+  --font-weight-light: calc(var(--font-weight-regular) - 100);
+  --font-weight-semi-light: calc(var(--font-weight-regular) - 50);
+  --font-weight-medium: calc(var(--font-weight-regular) + 100);
+  --font-weight-semi-bold: calc(var(--font-weight-regular) + 200);
+  --font-weight-bold: calc(var(--font-weight-regular) + 300);
+  --font-weight-semi-black: calc(var(--font-weight-regular) + 400);
 
   --font-size-xxsm: .5rem;
   --font-size-xsm: .75rem;
@@ -41,8 +46,6 @@
 
   --border-size-container: 1.5px;
   --border-radius-container: 8px;
-
-  --gap-dashboard-containers: var(--unit-32px);
 
   --font-global: var(--font-inter);
 
@@ -72,27 +75,24 @@ body {
   letter-spacing: .3px;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@layer reset {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 
-  list-style: none;
+    list-style: none;
 
-  &::selection {
-    background-color: rgb(from var(--color-primary) r g b / 0.75);
-    color: var(--color-foreground-inverse);
+    &::selection {
+      background-color: rgb(from var(--color-primary) r g b / 0.75);
+      color: var(--color-foreground-inverse);
+    }
   }
-}
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.starting-animation-fade-in {
-  transition-behavior: allow-discrete;
-  opacity: 1;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }  
 }
 
 @starting-style {
