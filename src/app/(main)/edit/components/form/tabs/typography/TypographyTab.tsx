@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input/Input";
 function TypographyInput({
   name,
   label,
+  prefix,
   handleChange,
   ...props
 }: {
@@ -12,9 +13,6 @@ function TypographyInput({
   label: string,
   handleChange: (key: string, value: string) => void
 } & React.ComponentPropsWithoutRef<'input'>) {
-  const { fieldNames } = usePrefix();
-  const prefix = fieldNames.globalTypographySize;
-
   return (
     <>
       <Input 
@@ -42,9 +40,15 @@ export default function TypographyTab({
   currentTypography: TypographyState,
   setCurrentTypography: React.Dispatch<React.SetStateAction<TypographyState>>
 }) {
-  const variableList = currentTypography[path];
+  const { fieldNames } = usePrefix();
 
+  const variableList = currentTypography[path];
   const regular = variableList.regular.value.replaceAll('rem', '');
+
+  const typographyPrefixes: Record<TypographyPaths, string> = {
+    size: fieldNames.globalTypographySize,
+    weight: fieldNames.globalTypographyWeight
+  }
 
   const handleChange = (key: string, value: string) => {
     const variable = variableList[key].variable;
@@ -91,6 +95,8 @@ export default function TypographyTab({
             name={CSSTypographyKey}
             label={value.label}
             handleChange={handleChange}
+
+            prefix={typographyPrefixes[path]}
 
             value={inputValue}
           />

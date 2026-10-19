@@ -18,7 +18,7 @@ export function generateFieldNames(
 
   for (const [k, v] of Object.entries(map)) {
     const key = parentKey ? `${parentKey}${capitalize(k)}` : k;
-    const prefix = parentPrefix ? `${parentPrefix}${v.prefix}:` : `${v.prefix}:`;
+    const prefix = parentPrefix ? `${parentPrefix}${v.prefix}.` : `${v.prefix}.`;
 
     names[key] = prefix;
 
@@ -40,7 +40,7 @@ export function sortPrefixMapArray(array: [string, FormDataEntryValue][]) {
     const key = v[0]
     const val = v[1]
 
-    const keyTree = key.split(':');
+    const keyTree = key.split('.');
     for (const k of keyTree) {
       if (!current[k]) {
         let value = {};
