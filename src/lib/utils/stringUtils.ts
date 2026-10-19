@@ -48,3 +48,28 @@ export function flattenObject(obj: Record<string, any>, prefix?: string): Record
     return acc;
   }, {} as Record<string, any>);
 };
+
+export function calculateString(expression: string): number {
+  const parts = expression.trim().split(/\s+/);
+  if (parts.length !== 3) {
+    throw new Error('Invalid format. Use (x [ operator ] y)');
+  }
+
+  const [left, operator, right] = parts;
+  const a = Number(left);
+  const b = Number(right);
+
+  const operations: Record<string, (x: number, y: number) => number> = {
+    '+': (x, y) => x + y,
+    '-': (x, y) => x - y,
+    '*': (x, y) => x * y,
+    '/': (x, y) => x / y,
+  };
+
+  const fn = operations[operator];
+  if (!fn) {
+    throw new Error(`Unsupported operator: ${operator}`);
+  }
+
+  return fn(a, b);
+}

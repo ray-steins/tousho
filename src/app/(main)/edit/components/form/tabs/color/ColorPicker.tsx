@@ -1,18 +1,15 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { CSSColorVariables, ColorVariableName } from "@/config/variables";
+import { CSSColorVariables, CSSVariable, ColorVariableName } from "@/config/variables";
 import { neutralizeString } from "@/lib/utils/stringUtils";
+import { retrieveCurrentVariables } from "@/lib/style";
+import { usePrefix } from "@/contexts/Prefix";
 
-type ColorState = Record<ColorVariableName, { hex: string, variable: string, label: string }>
-
-function getCurrentColor(variable: string) {
-  return window.getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
-}
+type ColorState = Record<ColorVariableName, { hex: string } & CSSVariable>
 
 function ColorInput({
   name,
-  prefix,
   label,
   handleChange,
   id,
@@ -20,8 +17,11 @@ function ColorInput({
 }: {
   name: ColorVariableName,
   label: string,
-  handleChange: (variable: ColorVariableName, value: string) => void,
+  handleChange: (key: ColorVariableName, value: string) => void,
 } & React.ComponentPropsWithoutRef<'input'>) {
+  const { fieldNames } = usePrefix();
+  const prefix = fieldNames.globalColor;
+
   const generatedId = id ?? neutralizeString(name);
 
   return (
@@ -45,31 +45,11 @@ function ColorInput({
   );
 }
 
-export default function ColorPicker({ prefix }: { prefix: string }) {
-  const [currentColors, setCurrentColors] = useState<ColorState>(
-    Object.fromEntries(
-      Object.entries(CSSColorVariables).map(([key, value]) => [key,
-        {
-          label: value.label,
-          variable: value.variable,
-          hex: ''
-        }
-      ])
-    ) as ColorState
-  );
+export default function ColorPicker() {
+  const [currentColors, setCurrentColors] = useState<ColorState>(retrieveCurrentVariables(CSSColorVariables, 'hex', true) as ColorState);
 
   useEffect(() => {
-    const freshColors = Object.fromEntries(
-      Object.entries(CSSColorVariables).map(([key, value]) => {
-        const hex = getCurrentColor(value.variable);
-        
-        return [key, {
-          label: value.label,
-          variable: value.variable,
-          hex
-        }
-      ]})
-    ) as ColorState
+    const freshColors = retrieveCurrentVariables(CSSColorVariables, 'hex') as ColorState;
 
     setCurrentColors(freshColors);
   }, []);
@@ -96,7 +76,6 @@ export default function ColorPicker({ prefix }: { prefix: string }) {
             
             label={value.label}
             name={CSSColorKey}
-            prefix={prefix}
             handleChange={handleColorChange}
 
             value={currentColors[CSSColorKey].hex ?? '#fff'}

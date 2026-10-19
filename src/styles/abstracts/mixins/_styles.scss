@@ -30,9 +30,9 @@
   --option-item-base-foreground: var(--color-mute-half);
   --option-item-highlight-foreground: var(--color-foreground);
 
-  --option-item-border-radius: 6  px;
+  --option-item-border-radius: 6px;
 
-  --option-item-font-size: var(--font-size-sm);
+  --option-item-font-size: var(--font-size-semi-sm);
 
   @include transition;
 

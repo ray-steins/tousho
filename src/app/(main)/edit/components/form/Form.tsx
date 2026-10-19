@@ -5,21 +5,22 @@ import { TabProps } from "@/types/Tab";
 import ColorPicker from "./tabs/color/ColorPicker";
 import { Tab } from "@/components/contianers/tab/Tab";
 import { PrimaryButton } from "@/components/ui/button";
-import { generateFieldNames, sortPrefixMapArray } from "@/lib/utils/prefix";
-import { globalPrefixes } from "@/lib/theme";
+import { sortPrefixMapArray } from "@/lib/utils/prefix";
+import Typography from "./tabs/typography/Typography";
 
 export default function EditForm() {
-  const generatedPrefixes = generateFieldNames(globalPrefixes);
-  const inputPrefixes = {
-    color: generatedPrefixes.globalColor
-  }
-
   const EditTabs: TabProps = {
     label: 'Edit Tabs',
     tabs: [
       {
         name: 'Colors',
-        component: <ColorPicker prefix={inputPrefixes.color} />
+        component: <ColorPicker />,
+        force: true
+      },
+      {
+        name: 'Typography',
+        component: <Typography />,
+        force: true
       }
     ]
   }

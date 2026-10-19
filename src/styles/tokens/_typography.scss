@@ -15,15 +15,16 @@
   --font-weight-semi-black: calc(var(--font-weight-regular) + 400);
 
   // Sizes
-  --font-size-xxsm: .5rem;
-  --font-size-xsm: .75rem;
-  --font-size-semi-xsm: .85rem;
-  --font-size-sm: .9rem;
-  --font-size-semi-m: 1rem;
-  --font-size-m: 1.15rem;
-  --font-size-semi-l: 1.30rem;
-  --font-size-l: 1.40rem;
-  --font-size-xl: 1.65rem;
-  --font-size-xxl: 1.90rem;
-  --font-size-xxxl: 2.65rem;  
+  --font-size-regular: 1rem;
+
+  --font-size-xxsm: calc(var(--font-size-regular) - 0.5rem);;
+  --font-size-xsm: calc(var(--font-size-regular) - 0.25rem);
+  --font-size-sm: calc(var(--font-size-regular) - 0.15rem);
+  --font-size-semi-sm: calc(var(--font-size-regular) - 0.1rem);
+  --font-size-m: calc(var(--font-size-regular) + 0.1rem);
+  --font-size-semi-l: calc(var(--font-size-regular) + 0.2rem);
+  --font-size-l: calc(var(--font-size-regular) + 0.4rem);
+  --font-size-xl: calc(var(--font-size-regular) + 0.6rem);
+  --font-size-xxl: calc(var(--font-size-regular) + 0.8rem);
+  --font-size-xxxl: calc(var(--font-size-regular) + 1rem);
 }
