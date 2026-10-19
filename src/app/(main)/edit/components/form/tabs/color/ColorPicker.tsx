@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { CSSColorVariables, CSSVariable, ColorVariableName } from "@/config/variables";
+import { CSSColorVariables, CSSVariable } from "@/config/cssvariables/global";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { retrieveCurrentVariables } from "@/lib/style";
-import { usePrefix } from "@/contexts/Prefix";
+import { PrefixProvider, usePrefix } from "@/contexts/Prefix";
 
-type ColorState = Record<ColorVariableName, { hex: string } & CSSVariable>
+type ColorState = Record<string, { hex: string } & CSSVariable>
 
 function ColorInput({
   name,
@@ -15,9 +15,9 @@ function ColorInput({
   id,
   ...props
 }: {
-  name: ColorVariableName,
+  name: string,
   label: string,
-  handleChange: (key: ColorVariableName, value: string) => void,
+  handleChange: (key: string, value: string) => void,
 } & React.ComponentPropsWithoutRef<'input'>) {
   const { fieldNames } = usePrefix();
   const prefix = fieldNames.globalColor;
@@ -54,7 +54,7 @@ export default function ColorPicker() {
     setCurrentColors(freshColors);
   }, []);
 
-  const handleColorChange = (key: ColorVariableName, value: string) => {
+  const handleColorChange = (key: string, value: string) => {
     const variable = currentColors[key].variable;
 
     setCurrentColors((prev) => ({
@@ -66,9 +66,9 @@ export default function ColorPicker() {
   };
 
   return (
-    <>
+    <PrefixProvider>
       {(Object.entries(CSSColorVariables)).map(([key, value]) => {
-        const CSSColorKey = key as ColorVariableName;
+        const CSSColorKey = key as string;
 
         return (
           <ColorInput 
@@ -82,6 +82,6 @@ export default function ColorPicker() {
           />
         );
       })}  
-    </>
+    </PrefixProvider>
   );
 }

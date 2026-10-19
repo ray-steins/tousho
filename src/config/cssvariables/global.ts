@@ -1,6 +1,3 @@
-export type ColorVariableName = keyof typeof CSSColorVariables;
-export type TypographyVariableName = keyof typeof CSSTypographyVariables;
-
 export type CSSVariable = {
   variable: string,
   label: string
@@ -31,7 +28,7 @@ export const CSSColorVariables = {
   }
 } as CSSVariableList;
 
-export const CSSTypographyVariables = {
+export const CSSTypographySizeVariables = {
   regular: {
     variable: '--font-size-regular',
     label: 'Regular'
@@ -73,3 +70,38 @@ export const CSSTypographyVariables = {
     label: '2x Extra Large'
   },
 } as CSSVariableList;
+
+export const CSSTypographyWeightVariables = {
+  regular: {
+    variable: '--font-weight-regular',
+    label: 'Regular'
+  },
+  extralight: {
+    variable: '--font-weight-extra-light',
+    label: 'Extra Light'
+  },
+  light: {
+    variable: '--font-weight-light',
+    label: 'Light'
+  },
+  semilight: {
+    variable: '--font-weight-semi-light',
+    label: 'Semi-light'
+  },
+  medium: {
+    variable: '--font-weight-medium',
+    label: 'Medium'
+  },
+  semibold: {
+    variable: '--font-weight-semi-bold',
+    label: 'Semi-bold'
+  },
+  bold: {
+    variable: '--font-weight-bold',
+    label: 'Bold'
+  },
+  black: {
+    variable: '--font-weight-black',
+    label: 'Black'
+  }
+} as CSSVariableList

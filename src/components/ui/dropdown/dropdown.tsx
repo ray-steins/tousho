@@ -46,8 +46,6 @@ function DropdownItem({
 
   switch (data.type) {
     case 'group': {
-      console.log(data.label, index, groupCount);
-
       return (
         <>
           {

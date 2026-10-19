@@ -1,4 +1,4 @@
-import { CSSVariable, CSSVariableList } from "@/config/variables";
+import { CSSVariable, CSSVariableList } from "@/config/cssvariables/global";
 
 export function getVariable(variable: string) {
   return window.getComputedStyle(document.documentElement).getPropertyValue(variable).trim();

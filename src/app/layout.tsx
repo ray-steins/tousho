@@ -29,30 +29,28 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable}`}>
       <body>
-        <PrefixProvider>
-          <Tooltip.Provider
-            delayDuration={400}
+        <Tooltip.Provider
+          delayDuration={400}
+        >
+          <RadixToast.Provider
+            duration={3200}
+            swipeDirection='right'
           >
-            <RadixToast.Provider
-              duration={3200}
-              swipeDirection='right'
-            >
-              <AlertDialogProvider>
-                <DialogProvider>
-                  <ToastProvider>
-                    <AlertDialog>
-                      <Dialog>
-                        <Toast>
-                          { children }
-                        </Toast>
-                      </Dialog>
-                    </AlertDialog>
-                  </ToastProvider>
-                </DialogProvider>
-              </AlertDialogProvider>
-            </RadixToast.Provider>
-          </Tooltip.Provider>
-        </PrefixProvider>
+            <AlertDialogProvider>
+              <DialogProvider>
+                <ToastProvider>
+                  <AlertDialog>
+                    <Dialog>
+                      <Toast>
+                        { children }
+                      </Toast>
+                    </Dialog>
+                  </AlertDialog>
+                </ToastProvider>
+              </DialogProvider>
+            </AlertDialogProvider>
+          </RadixToast.Provider>
+        </Tooltip.Provider>
       </body>
     </html>
   );

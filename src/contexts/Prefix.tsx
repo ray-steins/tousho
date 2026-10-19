@@ -25,7 +25,7 @@ export function PrefixProvider({
   children,
   prefixMap
 }: {
-  children: React.ReactElement,
+  children: React.ReactNode,
   prefixMap?: PrefixMap
 }) {
   const map = prefixMap || globalPrefixes;
