@@ -1,10 +1,10 @@
 'use client';
 
 import { useAlertDialogContext } from "@/components/ui/alertDialog/AlertDialog";
-import { ALERT_DIALOG_CONFIG } from "@/config/dialog";
+import { ALERT_DIALOG_CONFIG } from "@/constants/dialog";
 import { PrimaryButton } from "@/components/ui/button";
 import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
-import { TOAST_MESSAGES } from "@/config/toasts";
+import { TOAST_MESSAGES } from "@/constants/toasts";
 
 export default function AlertDialogDemo() {
   const { openAlert } = useAlertDialogContext();

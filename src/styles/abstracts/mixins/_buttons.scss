@@ -1,28 +1,28 @@
 @use 'utilities' as *;
 
 @mixin button {
-  --padding-ratio-button: 2;
-  --padding-vertical-button: var(--unit-8px);
-  --padding-horizontal-button: calc(var(--padding-vertical-button) * var(--padding-ratio-button)); 
-  
-  --border-radius-button: 4px;
+  --button-padding-ratio: 2;
+  --button-vertical-padding: var(--unit-8px);
+  --button-horiztonal-padding: calc(var(--button-vertical-padding) * var(--button-padding-ratio));
 
-  --font-size-button: var(--fixed-font-size-semi-sm);
-  --font-weight-button: var(--font-weight-medium);
+  --button-border-radius: 4px;
+
+  --button-font-size: var(--fixed-font-size-semi-sm);
+  --button-font-weight: var(--font-weight-medium);
 
   @include transition;
   
-  @include vertical-padding(var(--padding-vertical-button));
-  @include horizontal-padding(var(--padding-horizontal-button));
+  @include vertical-padding(var(--button-vertical-padding));
+  @include horizontal-padding(var(--button-horiztonal-padding));
 
   cursor: pointer;
   user-select: none;
 
   border: none;
-  border-radius: var(--border-radius-button);
+  border-radius: var(--button-border-radius);
 
-  font-size: var(--fixed-font-size-button);
-  font-weight: var(--font-weight-button);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
 
   &:disabled {
     opacity: var(--opacity-disabled);

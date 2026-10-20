@@ -23,12 +23,12 @@
 }
 
 @mixin option-item($highlight-color: var(--color-primary)) {
-  --option-item-left-padding: var(--unit-20px);
-  --option-item-right-padding: var(--unit-32px);
+  --option-item-padding-left: var(--unit-20px);
+  --option-item-padding-right: var(--unit-32px);
   --option-item-vertical-padding: var(--unit-4px);
 
-  --option-item-base-foreground: var(--color-mute-half);
-  --option-item-highlight-foreground: var(--color-foreground);
+  --option-item-color: var(--color-mute-half);
+  --option-item-highlight-color: var(--color-foreground);
 
   --option-item-border-radius: 6px;
 
@@ -37,8 +37,8 @@
   @include transition;
 
   @include horizontal-padding(
-    var(--option-item-left-padding), 
-    var(--option-item-right-padding)
+    var(--option-item-padding-left), 
+    var(--option-item-padding-right)
   );
   @include vertical-padding(var(--option-item-vertical-padding));
 
@@ -49,20 +49,20 @@
 
   user-select: none;
 
-  color: var(--option-item-base-foreground);
+  color: var(--option-item-color);
   border-radius: var(--option-item-border-radius);
 
   font-size: var(--option-item-font-size);
 
   &[data-disabled] {
-    color: var(--option-item-base-foreground);
+    color: var(--option-item-color);
     pointer-events: none;
   }
   
   &[data-highlighted]:not([data-state='checked']) {
     outline: none;
 
-    color: var(--option-item-highlight-foreground);
+    color: var(--option-item-highlight-color);
     background-color: rgb(from $highlight-color r g b / var(--opacity-darker-hover));
   }
 }

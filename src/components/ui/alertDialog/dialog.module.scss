@@ -13,7 +13,7 @@
     
     --dialog-details-container-gap: var(--unit-8px);
 
-    --dialog-title-size: var(--fixed-font-size-semi-l);
+    --dialog-title-font-size: var(--fixed-font-size-semi-l);
 
     --dialog-buttons-gap: var(--unit-16px);
 
@@ -51,7 +51,7 @@
           @include flex-column(var(--dialog-details-container-gap));
 
           &__title {
-            font-size: var(--dialog-title-size);
+            font-size: var(--dialog-title-font-size);
           }
         }
 

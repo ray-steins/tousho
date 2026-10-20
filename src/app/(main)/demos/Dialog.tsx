@@ -5,8 +5,8 @@ import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import Form from "@/components/ui/form/Form";
 import { Input } from "@/components/ui/input/Input";
 import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
-import { DIALOG_CONFIG } from "@/config/dialog"
-import { TOAST_MESSAGES } from "@/config/toasts";
+import { DIALOG_CONFIG } from "@/constants/dialog"
+import { TOAST_MESSAGES } from "@/constants/toasts";
 import { DialogData } from "@/types/Dialog";
 
 function CreateFolderForm() {

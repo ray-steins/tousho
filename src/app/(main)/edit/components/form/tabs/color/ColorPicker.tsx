@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { CSSColorVariables, CSSVariable } from "@/config/cssvariables/global";
+import { CSSColorVariables } from "@/constants/cssvariables/global";
+import { CSSVariable } from "@/types/UI";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { retrieveCurrentVariables } from "@/lib/style";
 import { PrefixProvider, usePrefix } from "@/contexts/Prefix";

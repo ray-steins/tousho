@@ -8,7 +8,8 @@ import { PrimaryButton } from "@/components/ui/button";
 import { sortPrefixMapArray } from "@/lib/utils/prefix";
 import Typography from "./tabs/typography/Typography";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
-import { DIALOG_CONFIG } from "@/config/dialog";
+import { DIALOG_CONFIG } from "@/constants/dialog";
+import Component from "./tabs/component/Components";
 
 function ExportDialogContents({ json }: { json: string }) {
   return(
@@ -33,6 +34,11 @@ export default function EditForm() {
         name: 'Typography',
         component: <Typography />,
         force: true
+      },
+      {
+        name: 'Components',
+        component: <Component />,
+        force: true,
       }
     ]
   }

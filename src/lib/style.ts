@@ -1,4 +1,5 @@
-import { CSSVariable, CSSVariableList } from "@/config/cssvariables/global";
+import { CSSComponentVariableList, CSSVariable, CSSVariableList, ParsedCSSComponentVariableList } from "@/types/UI";
+import { capitalize, convertCamel } from "./utils/stringUtils";
 
 export function getVariable(variable: string) {
   return window.getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
@@ -26,4 +27,29 @@ export function retrieveCurrentVariables<K extends string>(
       return [key, { ...value, [toAppend as string]: valueToAppend }];      
     })  
   ) as Record<string, CSSVariable & Record<K, string>>;
+}
+
+export function parseComponentVariables(list: CSSComponentVariableList, name?: string): ParsedCSSComponentVariableList {
+  const listName = name ?? list.name;
+
+  const variables = Object.fromEntries(
+    list.variables.map((v, _) => {
+      if (typeof v === 'object') {
+        const name = `${listName}${capitalize(v.name)}`
+        const vars = parseComponentVariables(v, name);
+        
+        return [name, {
+          label: convertCamel(v.name),
+          variables: { ...vars }
+        }]
+      } else {
+        const label = convertCamel(v as string);
+        const variable = `--${convertCamel(listName, 'dash')}-${convertCamel(v as string, 'dash')}`
+
+        return [v, { label, variable }]
+      }
+    })
+  );
+
+  return variables;
 }

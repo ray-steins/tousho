@@ -9,16 +9,15 @@ import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
-import { PrefixProvider } from "@/contexts/Prefix";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"]
-})
+});
 
 export const metadata: Metadata = {
   title: "Tousho",
-  description: "A default starter template by [ STEINS REI ]",
+  description: "A default starter template generator by [ Ray Steins ]",
 };
 
 export default function RootLayout({

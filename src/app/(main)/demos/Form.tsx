@@ -4,7 +4,7 @@ import { PrimaryButton } from "@/components/ui/button";
 import Form from "@/components/ui/form/Form";
 import { Input } from "@/components/ui/input/Input";
 import Toast, { ToastData, useToastContext } from "@/components/ui/toast/Toast";
-import { TOAST_MESSAGES } from "@/config/toasts";
+import { TOAST_MESSAGES } from "@/constants/toasts";
 
 export default function FormDemo() {
   const { addToast } = useToastContext();

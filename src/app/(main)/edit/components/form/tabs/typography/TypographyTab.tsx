@@ -77,8 +77,6 @@ export default function TypographyTab({
         return {...prev, [path]: {...prev[path], [key]: {...prev[path][key], step: value}}}
       });
 
-      console.log(variable);
-
       document.documentElement.style.setProperty(variable, cssValue); 
     }
   }

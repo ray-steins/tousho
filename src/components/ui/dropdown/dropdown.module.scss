@@ -2,9 +2,9 @@
 
 @layer components {
   .content {
-    --group-label-color: var(--color-mute-half);
-    --group-label-font-size: var(--fixed-font-size-xsm);
-    --group-label-font-weight: var(--font-weight-medium);
+    --dropdown-group-label-color: var(--color-mute-half);
+    --dropdown-group-label-font-size: var(--fixed-font-size-xsm);
+    --dropdown-group-label-font-weight: var(--font-weight-medium);
 
     @include floating-overlay(true);
     @include flex-column(var(--unit-8px));
