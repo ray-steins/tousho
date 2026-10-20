@@ -15,5 +15,11 @@ export const DIALOG_CONFIG = {
     description: 'Enter a name to create a new folder',
     cancelText: 'Cancel',
     actionText: 'Create'
+  },
+  exportStyle: {
+    title: 'Export your style',
+    description: 'Share your style to others or use it to generate a Tousho UI Pack',
+    cancelText: 'Cancel',
+    actionText: 'Export'
   }
-} as const
+} satisfies Record<string, DialogConfig>

@@ -34,7 +34,7 @@ function appendStep(variables: CSSVariableList) {
 
     const regularFontSize = regularValue.replaceAll('rem', '');
 
-    return Math.abs(calculateString(transformed) - Number(regularFontSize)).toFixed(3);
+    return Math.abs(Number((calculateString(transformed) - Number(regularFontSize)).toFixed(4)));
   };
 
   return Object.fromEntries(

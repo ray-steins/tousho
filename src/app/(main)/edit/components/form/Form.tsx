@@ -7,8 +7,20 @@ import { Tab } from "@/components/contianers/tab/Tab";
 import { PrimaryButton } from "@/components/ui/button";
 import { sortPrefixMapArray } from "@/lib/utils/prefix";
 import Typography from "./tabs/typography/Typography";
+import { useDialogContext } from "@/components/ui/dialog/Dialog";
+import { DIALOG_CONFIG } from "@/config/dialog";
+
+function ExportDialogContents({ json }: { json: string }) {
+  return(
+    <div>
+      
+    </div>
+  )
+}
 
 export default function EditForm() {
+  const { openDialog } = useDialogContext();
+
   const EditTabs: TabProps = {
     label: 'Edit Tabs',
     tabs: [
@@ -28,7 +40,11 @@ export default function EditForm() {
   const handleExport = (_state: void, formData: FormData) => {
     const sortedEntries = sortPrefixMapArray([...formData.entries()]);
 
-    console.log(sortedEntries)
+    openDialog({
+      ...DIALOG_CONFIG.exportStyle, 
+      dialogContents: 
+        <ExportDialogContents json={JSON.stringify(sortedEntries, null, 2)}/>
+    });
   }
 
   return (

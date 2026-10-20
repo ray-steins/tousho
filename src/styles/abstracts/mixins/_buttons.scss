@@ -7,7 +7,7 @@
   
   --border-radius-button: 4px;
 
-  --font-size-button: var(--font-size-semi-sm);
+  --font-size-button: var(--fixed-font-size-semi-sm);
   --font-weight-button: var(--font-weight-medium);
 
   @include transition;
@@ -21,7 +21,7 @@
   border: none;
   border-radius: var(--border-radius-button);
 
-  font-size: var(--font-size-button);
+  font-size: var(--fixed-font-size-button);
   font-weight: var(--font-weight-button);
 
   &:disabled {

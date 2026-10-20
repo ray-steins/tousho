@@ -12,10 +12,10 @@
 		--toast-column-gap: var(--unit-12px);
 		--toast-row-gap: var(--unit-4px);
 
-		--toast-title-font-size: var(--font-size-m);
+		--toast-title-font-size: var(--fixed-font-size-m);
 		--toast-title-font-weight: var(--font-weight-semi-bold);
 		
-		--toast-description-font-size: var(--font-size-semi-sm);
+		--toast-description-font-size: var(--fixed-font-size-semi-sm);
 
 		display: flex;
 		flex-direction: column;

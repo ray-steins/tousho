@@ -1,6 +1,7 @@
 import { TypographyPaths, TypographyState } from "./Typography";
 import { usePrefix } from "@/contexts/Prefix";
 import { Input } from "@/components/ui/input/Input";
+import { retrieveCurrentVariables } from "@/lib/style";
 
 function TypographyInput({
   name,
@@ -75,6 +76,8 @@ export default function TypographyTab({
       setCurrentTypography((prev) => {
         return {...prev, [path]: {...prev[path], [key]: {...prev[path][key], step: value}}}
       });
+
+      console.log(variable);
 
       document.documentElement.style.setProperty(variable, cssValue); 
     }

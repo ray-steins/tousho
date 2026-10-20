@@ -3,7 +3,7 @@
 @layer components {
   .content {
     --group-label-color: var(--color-mute-half);
-    --group-label-font-size: var(--font-size-xsm);
+    --group-label-font-size: var(--fixed-font-size-xsm);
     --group-label-font-weight: var(--font-weight-medium);
 
     @include floating-overlay(true);
