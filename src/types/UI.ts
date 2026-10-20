@@ -7,17 +7,18 @@ export type CSSPropertiesExtended = keyof CSSStyleDeclaration
   | 'paddingRatio'
   | 'highlightColor'
 
-export type CSSVariable = {
-  variable: string,
-  label: string
-};
-
-export type CSSVariableList = Record<string, CSSVariable>;
-export type CSSComponentVariableList = {
+export type CSSVariablesList<K> = Record<string, CSSVariables<K>>;
+export type CSSVariables<K> = {
   name: string,
-  variables: CSSPropertiesExtended[] | CSSComponentVariableList[];
+  variables: (K | CSSVariables<K>)[]
 };
 
-export type ParsedCSSComponentVariableList = Record<string, {
+export type ParsedCSSVariables = Record<string, {
   label: string,
-} & ({ variable: string } | { variables: ParsedCSSComponentVariableList })>;
+} & ({ variable: string } | { variables: ParsedCSSVariablesList })>;
+
+export type ParsedCSSVariablesList = {
+  name: string,
+  label: string,
+  variables: ParsedCSSVariables
+}

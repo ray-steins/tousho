@@ -1,4 +1,4 @@
-import { CSSComponentVariableList, CSSVariable, CSSVariableList, ParsedCSSComponentVariableList } from "@/types/UI";
+import { CSSVariables, ParsedCSSVariables, ParsedCSSVariablesList } from "@/types/UI";
 import { capitalize, convertCamel } from "./utils/stringUtils";
 
 export function getVariable(variable: string) {
@@ -14,42 +14,50 @@ export function getVariable(variable: string) {
  * If set to true, the appended value will be set to an empty string
  */
 export function retrieveCurrentVariables<K extends string>(
-  record: CSSVariableList, 
+  record: CSSVariables<string> | ParsedCSSVariables, 
   toAppend?: K, 
   blank?: boolean
-): Record<string, CSSVariable & Record<K, string>> {
+): Record<string, CSSVariables<string> & Record<K, string>> {
   return Object.fromEntries(
     Object.entries(record).map(([key, value]) => {
-      if (blank) return [key, {...value, [toAppend as string]: ''}];
+      if (!('variable' in value)) {
+        retrieveCurrentVariables(value.variables, toAppend, blank)
+      }
 
-      const valueToAppend = getVariable(value.variable);
+      const valueToAppend = blank ? '' : 'variable' in value ? getVariable(value.variable) : '';
 
       return [key, { ...value, [toAppend as string]: valueToAppend }];      
     })  
-  ) as Record<string, CSSVariable & Record<K, string>>;
+  ) as Record<string, CSSVariables<string> & Record<K, string>>;
 }
 
-export function parseComponentVariables(list: CSSComponentVariableList, name?: string): ParsedCSSComponentVariableList {
-  const listName = name ?? list.name;
+export function parseComponentVariables(list: CSSVariables<string>): ParsedCSSVariablesList {
+  const parse = (list: CSSVariables<string>, name?: string): ParsedCSSVariables => {
+    const listName = name ?? list.name;
 
-  const variables = Object.fromEntries(
-    list.variables.map((v, _) => {
-      if (typeof v === 'object') {
-        const name = `${listName}${capitalize(v.name)}`
-        const vars = parseComponentVariables(v, name);
-        
-        return [name, {
-          label: convertCamel(v.name),
-          variables: { ...vars }
-        }]
-      } else {
-        const label = convertCamel(v as string);
-        const variable = `--${convertCamel(listName, 'dash')}-${convertCamel(v as string, 'dash')}`
+    return Object.fromEntries(
+      list.variables.map((v, _) => {
+        if (typeof v === 'object') {
+          const name = `${listName}${capitalize(v.name)}`
+          const vars = parse(v, name);
+          
+          return [name, {
+            label: convertCamel(v.name),
+            variables: { ...vars }
+          }]
+        } else {
+          const label = convertCamel(v as string);
+          const variable = `--${convertCamel(listName, 'dash')}-${convertCamel(v as string, 'dash')}`
 
-        return [v, { label, variable }]
-      }
-    })
-  );
+          return [v, { label, variable }]
+        }
+      })
+    );
+  }
 
-  return variables;
+  const parsedVariables = parse(list);
+  const name = list.name;
+  const label = convertCamel(list.name);
+
+  return { name, label, variables: parsedVariables }
 }
