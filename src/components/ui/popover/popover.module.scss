@@ -1,12 +1,14 @@
 @use '../../../styles/abstracts/index.scss' as *;
 
+:global(:root) {
+	--popover-width: max-content;		
+	--popover-max-width: 360px;
+	--popover-min-width: 240px;
+	--popover-max-height: 400px;
+}
+
 @layer components {
 	.popover-content {
-		--popover-width: max-content;		
-		--popover-max-width: 360px;
-		--popover-min-width: 240px;
-		--popover-max-height: 400px;
-
 		@include floating-overlay;
 		box-shadow: none;
 

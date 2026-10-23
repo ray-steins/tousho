@@ -1,6 +1,6 @@
 import { CSSVariablesList, CSSPropertiesExtended } from "@/types/UI"
 
-export const CSSSpecificComponentVariables: CSSVariablesList<CSSPropertiesExtended> = {
+export const CSSSpecificComponentVariables = {
   dialog: {
     name: 'dialog',
     variables: [
@@ -59,5 +59,21 @@ export const CSSSpecificComponentVariables: CSSVariablesList<CSSPropertiesExtend
   tooltip: {
     name: 'tooltip',
     variables: ['verticalPadding', 'horizontalPadding']
+  },
+  test: {
+    name: 'test',
+    variables: [
+      {
+        name: 'title',
+        variables: ['fontSize', {
+          name: 'subTitle',
+          variables: ['fontWeight']
+        }]
+      },
+      {
+        name: 'description',
+        variables: ['fontSize', 'fontWeight']
+      }
+    ]
   }
-}
+} satisfies CSSVariablesList<CSSPropertiesExtended>

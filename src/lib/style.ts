@@ -1,42 +1,36 @@
-import { CSSVariables, ParsedCSSVariables, ParsedCSSVariablesList } from "@/types/UI";
+import { AppendedParsedCSSVariables, CSSVariables, ParsedCSSVariableItem, ParsedCSSVariables } from "@/types/UI";
 import { capitalize, convertCamel } from "./utils/stringUtils";
 
 export function getVariable(variable: string) {
   return window.getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 }
 
-/**
- * @param record 
- * The CSS variable list object that will be used as a basis to retrieve the values
- * @param toAppend
- * The extra key to be appended to the returned values (ex. hex, size), since these are not stored in the CSS variable lists
- * @param blank
- * If set to true, the appended value will be set to an empty string
- */
-export function retrieveCurrentVariables<K extends string>(
-  record: CSSVariables<string> | ParsedCSSVariables, 
-  toAppend?: K, 
-  blank?: boolean
-): Record<string, CSSVariables<string> & Record<K, string>> {
-  return Object.fromEntries(
-    Object.entries(record).map(([key, value]) => {
-      if (!('variable' in value)) {
-        retrieveCurrentVariables(value.variables, toAppend, blank)
+export function retrieveCurrentVariableValue(
+  item: ParsedCSSVariableItem
+): AppendedParsedCSSVariables {
+  const loop = (loopedList: ParsedCSSVariableItem | ParsedCSSVariables): Record<any, any> => {
+    if ('variable' in loopedList && typeof loopedList.variable === 'string') {
+      return { value: getVariable(loopedList.variable) };
+    }
+
+    return Object.entries(loopedList).reduce((result, [k, v]): Record<any, any> => {
+      if (typeof v === 'object') {
+        result[k] = loop(v);
       }
 
-      const valueToAppend = blank ? '' : 'variable' in value ? getVariable(value.variable) : '';
+      return result;
+    }, {})
+  }
 
-      return [key, { ...value, [toAppend as string]: valueToAppend }];      
-    })  
-  ) as Record<string, CSSVariables<string> & Record<K, string>>;
+  return loop(item);
 }
 
-export function parseComponentVariables(list: CSSVariables<string>): ParsedCSSVariablesList {
-  const parse = (list: CSSVariables<string>, name?: string): ParsedCSSVariables => {
+export function parseVariables(list: CSSVariables): ParsedCSSVariables {
+  const parse = (list: CSSVariables, name?: string): ParsedCSSVariables => {
     const listName = name ?? list.name;
 
     return Object.fromEntries(
-      list.variables.map((v, _) => {
+      list.variables.map(v => {
         if (typeof v === 'object') {
           const name = `${listName}${capitalize(v.name)}`
           const vars = parse(v, name);
@@ -56,8 +50,7 @@ export function parseComponentVariables(list: CSSVariables<string>): ParsedCSSVa
   }
 
   const parsedVariables = parse(list);
-  const name = list.name;
   const label = convertCamel(list.name);
 
-  return { name, label, variables: parsedVariables }
+  return { label, variables: parsedVariables }
 }

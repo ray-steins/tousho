@@ -16,6 +16,8 @@ function getStyleType(value: TabStyleTypes): TabStyleTypesSlugs {
 
 export function Tab({ data }: { data: TabProps }) {
   const tabs = data.tabs;
+  if (!tabs[0]) return;
+
   const firstTab = neutralizeString(tabs[0].name);
 
   const [active, setActive] = useState(firstTab);

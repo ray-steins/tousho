@@ -1,11 +1,13 @@
 @use '../../../styles/abstracts/index.scss' as *;
 
+:global(:root) {
+  --dropdown-group-label-color: var(--color-mute-half);
+  --dropdown-group-label-font-size: var(--fixed-font-size-xsm);
+  --dropdown-group-label-font-weight: var(--font-weight-medium);
+}
+
 @layer components {
   .content {
-    --dropdown-group-label-color: var(--color-mute-half);
-    --dropdown-group-label-font-size: var(--fixed-font-size-xsm);
-    --dropdown-group-label-font-weight: var(--font-weight-medium);
-
     @include floating-overlay(true);
     @include flex-column(var(--unit-8px));
 

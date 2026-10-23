@@ -1,17 +1,20 @@
 @use '../../../styles/abstracts/index' as *;
 
+:global(:root) {
+  --tab-trigger-list-gap: 0;
+  --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
+
+  --tab-trigger-color: var(--color-mute-half);
+  --tab-trigger-padding-bottom: var(--unit-4px);
+  --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
+  --tab-trigger-border-radius: 0;
+
+  --tab-trigger-active-color: var(--color-primary);
+}
+
+
 @layer components {
   .tab-root {
-    --tab-trigger-list-gap: 0;
-    --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
-
-    --tab-trigger-color: var(--color-mute-half);
-    --tab-trigger-padding-bottom: var(--unit-4px);
-    --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
-    --tab-trigger-border-radius: 0;
-
-    --tab-trigger-active-color: var(--color-primary);
-
     .tab-trigger-list {
       display: flex;
       gap: var(--tab-trigger-list-gap);
@@ -51,5 +54,4 @@
       overflow: scroll;
     }
   }
-
 }

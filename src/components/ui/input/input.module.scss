@@ -1,13 +1,15 @@
 @use '../../../styles/abstracts/index.scss' as *;
 
+:global(:root) {
+  --input-item-gap: var(--unit-4px);
+
+  --input-label-font-size: var(--fixed-font-size-semi-sm);
+  --input-label-font-weight: var(--font-weight-light);
+  --input-label-color: var(--color-mute-half);
+}
+
 @layer components {
   .wrapper {
-    --input-item-gap: var(--unit-4px);
-
-    --input-label-font-size: var(--fixed-font-size-semi-sm);
-    --input-label-font-weight: var(--font-weight-light);
-    --input-label-color: var(--color-mute-half);
-
     @include flex-column(var(--input-item-gap));
     
     * {

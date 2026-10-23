@@ -15,3 +15,17 @@ export const globalPrefixes = {
     }
   } 
 } as PrefixMap;
+
+export const componentPrefixes = {
+  component: {
+    prefix: 'component',
+    subprefixes: {
+      global: {
+        prefix: 'global'
+      },
+      specific: {
+        prefix: 'specific'
+      }
+    }
+  }
+} as PrefixMap

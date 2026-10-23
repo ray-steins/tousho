@@ -1,63 +1,54 @@
 'use client';
 
-import Form from "@/components/ui/form/Form";
-import { TabProps } from "@/types/Tab";
-import ColorPicker from "./tabs/color/ColorPicker";
-import { Tab } from "@/components/contianers/tab/Tab";
 import { PrimaryButton } from "@/components/ui/button";
-import { sortPrefixMapArray } from "@/lib/utils/prefix";
-import Typography from "./tabs/typography/Typography";
-import { useDialogContext } from "@/components/ui/dialog/Dialog";
-import { DIALOG_CONFIG } from "@/constants/dialog";
-import Component from "./tabs/component/Components";
+import Form from "@/components/ui/form/Form";
+import { CSSSpecificComponentVariables } from "@/constants/cssvariables/components";
+import { CSSGlobalVariables } from "@/constants/cssvariables/global";
+import { CSSGlobalComponentVariables } from "@/constants/cssvariables/globalcomponent";
+import { parseVariables } from "@/lib/style";
+import { CSSVariablesList } from "@/types/UI";
 
-function ExportDialogContents({ json }: { json: string }) {
-  return(
-    <div>
-      
-    </div>
+import EditTab from "./tabs/EditTab";
+import { TabProps } from "@/types/Tab";
+import { convertCamel } from "@/lib/utils/stringUtils";
+import { Tab } from "@/components/contianers/tab/Tab";
+
+function batchParseCSSVariables (variables: CSSVariablesList) {
+  return Object.fromEntries(
+    Object.entries(variables).map(([k, v]) => {
+      return [k, parseVariables(v)]
+    })
   )
 }
 
-export default function EditForm() {
-  const { openDialog } = useDialogContext();
+const ParsedCSSVariableList = {
+  global: batchParseCSSVariables(CSSGlobalVariables),
+  componentGlobal: batchParseCSSVariables(CSSGlobalComponentVariables),
+  componentSpecific: batchParseCSSVariables(CSSSpecificComponentVariables),
+}
 
-  const EditTabs: TabProps = {
-    label: 'Edit Tabs',
-    tabs: [
-      {
-        name: 'Colors',
-        component: <ColorPicker />,
-        force: true
-      },
-      {
-        name: 'Typography',
-        component: <Typography />,
-        force: true
-      },
-      {
-        name: 'Components',
-        component: <Component />,
-        force: true,
-      }
-    ]
+export default function EditForm() {
+  const handleExport = (_state: void, formData: FormData) => {
+    console.log('exported');
   }
 
-  const handleExport = (_state: void, formData: FormData) => {
-    const sortedEntries = sortPrefixMapArray([...formData.entries()]);
+  const FormEditTabs: TabProps = {
+    label: 'Edit Form Tabs',
+    tabs: Object.entries(ParsedCSSVariableList).map(([k, v]) => {
+      const convertedKey = convertCamel(k);
 
-    openDialog({
-      ...DIALOG_CONFIG.exportStyle, 
-      dialogContents: 
-        <ExportDialogContents json={JSON.stringify(sortedEntries, null, 2)}/>
-    });
+      return {
+        name: convertedKey,
+        component: <EditTab name={convertedKey} variables={v}/>,
+      }
+    })
   }
 
   return (
     <>
       <Form handleSubmit={handleExport}>
         <Form.InputSection>
-          <Tab data={EditTabs}/>
+          <Tab data={FormEditTabs}/>
         </Form.InputSection>
         <Form.SubmitSection>
           <PrimaryButton>Export</PrimaryButton>

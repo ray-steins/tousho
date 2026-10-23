@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Cossette_Texte, Inter } from "next/font/google";
 import { Toast as RadixToast, Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";

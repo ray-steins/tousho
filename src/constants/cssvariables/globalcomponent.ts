@@ -1,6 +1,6 @@
 import { CSSVariablesList, CSSPropertiesExtended } from "@/types/UI"
 
-export const CSSGlobalComponentVariables: CSSVariablesList<CSSPropertiesExtended> = {
+export const CSSGlobalComponentVariables = {
   container: {
     name: 'container',
     variables: ['padding']
@@ -35,4 +35,4 @@ export const CSSGlobalComponentVariables: CSSVariablesList<CSSPropertiesExtended
       'fontWeight'
     ]
   }
-}
+} satisfies CSSVariablesList<CSSPropertiesExtended>

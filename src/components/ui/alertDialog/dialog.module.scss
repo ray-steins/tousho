@@ -1,22 +1,24 @@
 @use '../../../styles/abstracts/index.scss' as *;
 
+:global(:root) {
+  --dialog-overlay-padding: var(--unit-32px);
+
+  --dialog-container-padding: var(--unit-24px);
+  --dialog-container-width: 90vw;
+  --dialog-container-max-width: 500px;
+  --dialog-container-max-height: 85vh;
+
+  --dialog-contents-gap: var(--unit-24px);
+  
+  --dialog-details-container-gap: var(--unit-8px);
+
+  --dialog-title-font-size: var(--fixed-font-size-semi-l);
+
+  --dialog-buttons-gap: var(--unit-16px);
+}
+
 @layer components {
   .overlay {
-    --dialog-overlay-padding: var(--unit-32px);
-
-    --dialog-container-padding: var(--unit-24px);
-    --dialog-container-width: 90vw;
-    --dialog-container-max-width: 500px;
-    --dialog-container-max-height: 85vh;
-
-    --dialog-contents-gap: var(--unit-24px);
-    
-    --dialog-details-container-gap: var(--unit-8px);
-
-    --dialog-title-font-size: var(--fixed-font-size-semi-l);
-
-    --dialog-buttons-gap: var(--unit-16px);
-
     @include dark-background-blur;
     @include full-center;
 

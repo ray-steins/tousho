@@ -1,6 +1,6 @@
 import { CSSVariablesList } from "@/types/UI";
 
-export const CSSGlobalVariables: CSSVariablesList<string> = {
+export const CSSGlobalVariables = {
   color: {
     name: 'color',
     variables: [
@@ -12,7 +12,7 @@ export const CSSGlobalVariables: CSSVariablesList<string> = {
     ]
   },
   typography: {
-    name: 'typography',
+    name: 'font',
     variables: [
       {
         name: 'size',
@@ -33,4 +33,4 @@ export const CSSGlobalVariables: CSSVariablesList<string> = {
       }
     ]
   }
-}
+} satisfies CSSVariablesList

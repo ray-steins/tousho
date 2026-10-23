@@ -19,7 +19,6 @@ export function generateFieldNames(
   for (const [k, v] of Object.entries(map)) {
     const key = parentKey ? `${parentKey}${capitalize(k)}` : k;
     const prefix = parentPrefix ? `${parentPrefix}${v.prefix}.` : `${v.prefix}.`;
-
     names[key] = prefix;
 
     if (v.subprefixes) {
@@ -27,7 +26,6 @@ export function generateFieldNames(
       names = { ...names, ...nested }; 
     }
   }
-
   return names;
 }
 
