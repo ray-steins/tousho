@@ -14,6 +14,10 @@ import { convertCamel } from "@/lib/utils/stringUtils";
 import { Tab } from "@/components/contianers/tab/Tab";
 import { generateFieldNames, PrefixMap, sortPrefixMapArray } from "@/lib/utils/prefix";
 import { PrefixProvider } from "@/contexts/Prefix";
+import { useDialogContext } from "@/components/ui/dialog/Dialog";
+import { DIALOG_CONFIG } from "@/constants/dialog";
+
+import style from './editForm.module.scss';
 
 function batchParseCSSVariables (variables: CSSVariablesList) {
   return Object.fromEntries(
@@ -57,14 +61,52 @@ export const ParsedCSSVariablesPrefixMap = Object.fromEntries(
   })
 ) as Record<(keyof typeof ParsedCSSVariableList), PrefixMap>;
 
+function ExportDialogContents({
+  data
+}: {
+  data: Record<string, any>
+}) {
+  const actionText = DIALOG_CONFIG.exportStyle.actionText;
+  const json = JSON.stringify(data, null, 2);
+
+  const handleExport = () => {
+    const blob = new Blob([json], { type: 'application/json' });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'style.json';
+
+    document.body.appendChild(link);
+    link.click();
+    
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <div className={style['export-dialog-content']}>
+      <pre className={style['export-dialog-content__json-block']}>
+        <p className={style['export-dialog-content__json-block__text']}>{ json }</p>
+      </pre>
+      <PrimaryButton style={{width: 'fit-content'}} onClick={handleExport}>{ actionText }</PrimaryButton>
+    </div>
+  )
+}
+
 export default function EditForm() {
-  const handleExport = (_state: void, formData: FormData) => {
+  const { openDialog } = useDialogContext();
+
+  const handleExportData = (_state: void, formData: FormData) => {
     const entries = [...formData.entries()];
     const payload = sortPrefixMapArray(entries);
 
-    console.log(payload);
+    const dialogConfig = DIALOG_CONFIG.exportStyle;
 
-    console.log('exported');
+    openDialog({...dialogConfig,
+      dialogContents: <ExportDialogContents data={payload}/>
+    })
   };
 
   const FormEditTabs: TabProps = {
@@ -87,7 +129,7 @@ export default function EditForm() {
 
   return (
     <>
-      <Form handleSubmit={handleExport}>
+      <Form handleSubmit={handleExportData}>
         <Form.InputSection>
           <Tab data={FormEditTabs}/>
         </Form.InputSection>

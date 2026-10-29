@@ -74,6 +74,7 @@ export default function AlertDialog({
                         { data.description }
                     </RadixAlertDialog.Description>
                   </div>
+                  <div className={style['overlay__container__contents__main']}/>
                   <div className={style['overlay__container__contents__buttons']}>
                     <RadixAlertDialog.Cancel asChild>
                       <BlankButton>{ data.cancelText || 'Cancel' } </BlankButton>

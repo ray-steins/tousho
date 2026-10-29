@@ -7,6 +7,7 @@ import { DialogContextType, DialogData } from "@/types/Dialog";
 import { createContext, useContext, useState } from "react";
 
 import style from '../alertDialog/dialog.module.scss';
+import { PrimaryButton } from "../button";
 
 const DialogContext = createContext<DialogContextType | null>(null);
 
@@ -71,7 +72,7 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
                       { data.description }
                     </RadixDialog.Description>
                   </div>
-                  <div>
+                  <div className={style['overlay__container__contents__main']}>
                     { data.dialogContents }
                   </div>
                 </div>

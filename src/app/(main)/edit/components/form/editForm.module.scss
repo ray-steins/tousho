@@ -1,0 +1,18 @@
+@use '../../../../../styles/abstracts/index' as *;
+
+.export-dialog-content {
+  @include flex-column(var(--unit-16px));
+
+  flex: 1;
+  min-height: 0;
+
+  &__json-block {
+    flex: 1;
+    overflow: auto;
+
+    border: var(--border-container);
+    border-radius: var(--ui-border-radius);
+
+    padding: var(--unit-8px);
+  }
+}

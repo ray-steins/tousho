@@ -6,7 +6,7 @@ export type DialogConfig = {
 }
 
 export type AlertDialogData = DialogConfig & {
-  action?: () => void | Promise<void>,  
+  action?: (...args: any[]) => void | Promise<void>,  
 }
 
 export type DialogData = DialogConfig & {

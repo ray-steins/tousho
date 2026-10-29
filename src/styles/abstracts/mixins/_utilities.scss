@@ -64,9 +64,12 @@
   animation: #{$animation-name} #{$speed} #{$timing};
 }
 
-@mixin dark-background-blur {
-  background-color: #02020241;
-  backdrop-filter: blur(4px);  
+@mixin dark-background($blur: false) {
+  background-color: rgba(0, 0, 0, 0.6);
+
+  @if $blur {
+    backdrop-filter: blur(0.5px);
+  }
 }
 
 @mixin darken-overlay($opacity: var(--opacity-hover)) {
