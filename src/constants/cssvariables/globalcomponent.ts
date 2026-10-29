@@ -3,36 +3,41 @@ import { CSSVariablesList, CSSPropertiesExtended } from "@/types/UI"
 export const CSSGlobalComponentVariables = {
   container: {
     name: 'container',
-    variables: ['padding']
+    variables: [
+      { name: 'padding', type: 'number' }
+    ]
   },
   inputStyle: {
     name: 'inputStyle',
-    variables: ['padding', 'borderRadius']
+    variables: [
+      { name: 'padding', type: 'number' },
+      { name: 'borderRadius', type: 'number' }
+    ]
   },
+
   optionItem: {
     name: 'optionItem',
     variables: [
-      'paddingLeft', 
-      'paddingRight', 
-      'verticalPadding', 
-      'fontSize', 
-      'color', 
-      'highlightColor',
-      'borderRadius'
+      { name: 'color', type: 'color' },
+      { name: 'highlightColor', type: 'color' },
+      { name: 'paddingLeft', type: 'number' },
+      { name: 'paddingRight', type: 'number' },
+      { name: 'verticalPadding', type: 'number' },
+      { name: 'borderRadius', type: 'number' }
     ]
   },
   floatingOverlay: {
     name: 'floatingOverlay',
-    variables: ['padding']
+    variables: [
+      { name: 'padding', type: 'number' }
+    ]
   },
   button: {
     name: 'button',
     variables: [
-      'paddingRatio',
-      'verticalPadding',
-      'borderRadius',
-      'fontSize',
-      'fontWeight'
+      { name: 'paddingRatio', type: 'number' },
+      { name: 'verticalPadding',type: 'number' },
+      { name: 'borderRadius', type: 'number' },
     ]
   }
 } satisfies CSSVariablesList<CSSPropertiesExtended>

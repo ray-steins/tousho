@@ -10,47 +10,80 @@ export function retrieveCurrentVariableValue(
 ): AppendedParsedCSSVariables {
   const loop = (loopedList: ParsedCSSVariableItem | ParsedCSSVariables): Record<any, any> => {
     if ('variable' in loopedList && typeof loopedList.variable === 'string') {
-      return { value: getVariable(loopedList.variable) };
+      return { value: getVariable(loopedList.variable), variable: loopedList.variable };
     }
 
-    return Object.entries(loopedList).reduce((result, [k, v]): Record<any, any> => {
+    return Object.entries(loopedList).reduce((acc, [k, v]): Record<any, any> => {
       if (typeof v === 'object') {
-        result[k] = loop(v);
+        acc[k] = loop(v);
       }
 
-      return result;
+      return acc;
     }, {})
   }
 
   return loop(item);
 }
 
-export function parseVariables(list: CSSVariables): ParsedCSSVariables {
-  const parse = (list: CSSVariables, name?: string): ParsedCSSVariables => {
-    const listName = name ?? list.name;
+export function retrieveCurrentVariableValueFlat(
+  item: ParsedCSSVariableItem
+): Record<string, string> {
+  const base = retrieveCurrentVariableValue(item);
+  const flattened: Record<string, any> = {};
+
+  const loop = (list: AppendedParsedCSSVariables) => {
+    Object.entries(list).map(([k, v]) => {
+      if ('value' in v && 'variable' in v) {
+        flattened[v.variable as string] = v.value;
+
+        return;
+      }
+      const variables = v.variables;
+
+      loop(variables as AppendedParsedCSSVariables);
+    })
+  }
+
+  loop(base);
+
+  return flattened;
+}
+
+export function parseVariables(variableData: {
+  list: CSSVariables
+  name: string
+}) {
+  const { list, name } = variableData;
+
+  const parse = (list: CSSVariables, passedName?: string): ParsedCSSVariables => {
+    const listName = passedName ?? name;
 
     return Object.fromEntries(
-      list.variables.map(v => {
-        if (typeof v === 'object') {
-          const name = `${listName}${capitalize(v.name)}`
-          const vars = parse(v, name);
-          
-          return [name, {
+      list.map(v => {
+        if ('variables' in v) {
+          const name = `${listName}${capitalize(v.name)}`;
+          const variables = parse(v.variables, name);
+
+          return [v.name, {
             label: convertCamel(v.name),
-            variables: { ...vars }
+            variables
           }]
         } else {
-          const label = convertCamel(v as string);
-          const variable = `--${convertCamel(listName, 'dash')}-${convertCamel(v as string, 'dash')}`
+          const label = convertCamel(v.name);
+          const cssVariable = `--${convertCamel(listName, 'dash')}-${convertCamel(v.name, 'dash')}`
 
-          return [v, { label, variable }]
+          return [v.name, {
+            label,
+            variable: cssVariable,
+            type: v.type
+          }]
         }
       })
-    );
+    )
   }
 
   const parsedVariables = parse(list);
-  const label = convertCamel(list.name);
+  const label = convertCamel(name);
 
   return { label, variables: parsedVariables }
 }

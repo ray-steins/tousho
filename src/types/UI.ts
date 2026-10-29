@@ -5,21 +5,26 @@ export type CSSPropertiesExtended = keyof CSSStyleDeclaration
   | 'verticalPadding'
   | 'horizontalPadding'
   | 'paddingRatio'
-  | 'highlightColor'
+  | 'highlightColor';
 
-export type CSSVariablesList<K = string> = Record<string, CSSVariables<K>>;
-export type CSSVariables<K = string> = {
+export type CSSVariableType = 'color' | 'number' | 'select';
+
+export type CSSVariablesList<K = string> = Record<string, {
   name: string,
-  variables: (K | CSSVariables<K>)[]
-};
+  variables: CSSVariables<K>
+}>
+export type CSSVariables<K = string> = (
+  | ({ name: K, type: CSSVariableType } | { name: K, type: 'select', options: string })
+  | { name: string, variables: CSSVariables<K> }
+)[]
 
 export type ParsedCSSVariableItem = Record<string, ParsedCSSVariables>;
 export type ParsedCSSVariables = {
   label: string,
-} & ({ variable: string } | { variables: ParsedCSSVariables })
+} & ({ variable: string, type: CSSVariableType } | { variables: ParsedCSSVariables })
 
-export type AppendedParsedCSSVariableItemData = ParsedCSSVariableItem & { value: string };
 export type AppendedParsedCSSVariableItem = {
-  variables: AppendedParsedCSSVariableItemData;
+  variables: Record<string, { value: string, variable: string } | AppendedParsedCSSVariableItem>;
 };
 export type AppendedParsedCSSVariables = Record<string, AppendedParsedCSSVariableItem>;
+export type FlatAppendedParsedCSSVariables = Record<string, string>

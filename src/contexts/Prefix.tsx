@@ -6,6 +6,7 @@ import { createContext, useContext, useMemo } from "react";
 
 type PrefixContextType = {
   fieldNames: Record<string, string>;
+  rootPrefix: string;
   prefixMap: PrefixMap;
 };
 
@@ -30,10 +31,11 @@ export function PrefixProvider({
 }) {
   const map = prefixMap || globalPrefixes;
 
-  const fieldNames = useMemo(() => generateFieldNames(map), [map]);
+  const fieldNames = useMemo(() => generateFieldNames(map) ?? {}, [map]);
+  const rootPrefix = Object.entries(map)[0][1].prefix;
 
   return (
-    <PrefixContext.Provider value={{ fieldNames, prefixMap: map }}>
+    <PrefixContext.Provider value={{ fieldNames, rootPrefix, prefixMap: map }}>
       { children }
     </PrefixContext.Provider>
   )

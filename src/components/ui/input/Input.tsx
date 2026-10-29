@@ -92,6 +92,7 @@ export function Input({
       <Wrapper>
         <input 
           {...props}
+          type={type}
 
           name={name}
 

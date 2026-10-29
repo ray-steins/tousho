@@ -4,11 +4,11 @@ export const CSSGlobalVariables = {
   color: {
     name: 'color',
     variables: [
-      'background',
-      'backgroundContainer',
-      'primary',
-      'foreground',
-      'border'
+      { name: 'background', type: 'color' },
+      { name: 'backgroundContainer', type: 'color' },
+      { name: 'primary', type: 'color' },
+      { name: 'foreground', type: 'color' },
+      { name: 'border', type: 'color' },
     ]
   },
   typography: {
@@ -16,21 +16,18 @@ export const CSSGlobalVariables = {
     variables: [
       {
         name: 'size',
-        variables: ['xxsm', 'xsm', 'sm', 'semi-sm', 'm', 'regular', 'semi-l', 'l', 'xl', 'xxl']
+        variables: [
+          { name: 'regular', type: 'number' },
+          { name: 'step', type: 'number' }
+        ]
       },
       {
         name: 'weight',
         variables: [
-          'extraLight',
-          'light',
-          'semi-light',
-          'medium',
-          'regular',
-          'semi-bold',
-          'bold',
-          'black'
+          { name: 'regular', type: 'number' },
+          { name: 'step', type: 'number' }
         ]
       }
     ]
   }
-} satisfies CSSVariablesList
+} satisfies CSSVariablesList;

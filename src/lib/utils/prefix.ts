@@ -17,6 +17,8 @@ export function generateFieldNames(
   let names: Record<string, string> = {};
 
   for (const [k, v] of Object.entries(map)) {
+    if (!v) continue;
+    
     const key = parentKey ? `${parentKey}${capitalize(k)}` : k;
     const prefix = parentPrefix ? `${parentPrefix}${v.prefix}.` : `${v.prefix}.`;
     names[key] = prefix;

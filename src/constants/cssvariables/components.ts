@@ -4,12 +4,24 @@ export const CSSSpecificComponentVariables = {
   dialog: {
     name: 'dialog',
     variables: [
-      { name: 'overlay', variables: ['padding'] },
-      { name: 'container', variables: ['padding', 'width', 'maxWidth', 'maxHeight'] },
-      { name: 'contents', variables: ['gap'] },
-      { name: 'detailsContainer', variables: ['gap'] },
-      { name: 'title', variables: ['fontSize'] },
-      { name: 'buttons', variables: ['gap'] }
+      {name: 'overlay', variables: [
+        { name: 'padding', type: 'number' }
+      ]},
+      {name: 'container', variables: [
+        { name: 'padding', type: 'number' },
+        { name: 'width', type: 'number' },
+        { name: 'maxWidth', type: 'number' },
+        { name: 'maxHeight', type: 'number' }
+      ]},
+      {name: 'contents', variables: [
+        { name: 'gap', type: 'number' }
+      ]},
+      {name: 'detailsContainer', variables: [
+        { name: 'gap', type: 'number' }
+      ]},
+      {name: 'buttons', variables: [
+        { name: 'gap', type: 'number' }
+      ]}
     ]
   },
   dropdown: {
@@ -20,7 +32,9 @@ export const CSSSpecificComponentVariables = {
         variables: [
           {
             name: 'label',
-            variables: ['color', 'fontSize', 'fontWeight']
+            variables: [
+              { name: 'color', type: 'color' }
+            ]
           }
         ]
       }
@@ -28,7 +42,12 @@ export const CSSSpecificComponentVariables = {
   },
   popover: {
     name: 'popover',
-    variables: ['width', 'maxWidth', 'minWidth', 'maxHeight']
+    variables: [
+      { name: 'width', type: 'number' },
+      { name: 'minWidth', type: 'number' },
+      { name: 'maxWidth', type: 'number' },
+      { name: 'maxHeight', type: 'number' }
+    ]
   },
   toast: {
     name: 'toast',
@@ -36,44 +55,23 @@ export const CSSSpecificComponentVariables = {
       {
         name: 'viewport',
         variables: [
-          'gap',
-          'width',
-          'maxWidth',
-          'padding'
+          { name: 'gap', type: 'number' },
+          { name: 'width', type: 'number' },
+          { name: 'maxWidth', type: 'number' },
+          { name: 'padding', type: 'number' }
         ]
       },
-      {
-        name: 'title',
-        variables: ['fontSize', 'fontWeight']
-      },
-      {
-        name: 'description',
-        variables: ['fontSize']
-      },
-      'verticalPadding',
-      'horizontalPadding',
-      'columnGap',
-      'rowGap'
+      { name: 'verticalPadding', type: 'number' },
+      { name: 'horizontalPadding', type: 'number' },
+      { name: 'columnGap', type: 'number' },
+      { name: 'rowGap', type: 'number' },
     ]
   },
   tooltip: {
     name: 'tooltip',
-    variables: ['verticalPadding', 'horizontalPadding']
-  },
-  test: {
-    name: 'test',
     variables: [
-      {
-        name: 'title',
-        variables: ['fontSize', {
-          name: 'subTitle',
-          variables: ['fontWeight']
-        }]
-      },
-      {
-        name: 'description',
-        variables: ['fontSize', 'fontWeight']
-      }
+      { name: 'verticalPadding', type: 'number' },
+      { name: 'horizontalPadding', type: 'number' }
     ]
   }
 } satisfies CSSVariablesList<CSSPropertiesExtended>
