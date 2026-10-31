@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cossette_Texte, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toast as RadixToast, Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";
@@ -9,6 +9,7 @@ import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
+import Snackbar, { SnackbarProvider } from "@/components/ui/snackbar/snackbar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -31,24 +32,23 @@ export default function RootLayout({
         <Tooltip.Provider
           delayDuration={400}
         >
-          <RadixToast.Provider
-            duration={3200}
-            swipeDirection='right'
-          >
-            <AlertDialogProvider>
-              <DialogProvider>
-                <ToastProvider>
+          <AlertDialogProvider>
+            <DialogProvider>
+              <ToastProvider>
+                <SnackbarProvider>
                   <AlertDialog>
                     <Dialog>
                       <Toast>
-                        { children }
+                        <Snackbar>
+                          { children }
+                        </Snackbar>
                       </Toast>
                     </Dialog>
                   </AlertDialog>
-                </ToastProvider>
-              </DialogProvider>
-            </AlertDialogProvider>
-          </RadixToast.Provider>
+                </SnackbarProvider>
+              </ToastProvider>
+            </DialogProvider>
+          </AlertDialogProvider>
         </Tooltip.Provider>
       </body>
     </html>

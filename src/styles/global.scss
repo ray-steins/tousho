@@ -22,6 +22,10 @@ body {
   color: var(--color-foreground);
 }
 
+.lucide {
+  stroke-width: 1.1px;
+}
+
 @layer reset {
   * {
     box-sizing: border-box;

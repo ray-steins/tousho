@@ -19,9 +19,7 @@
 
 @layer components {
 	.toast-viewport {
-		display: flex;
-		flex-direction: column;
-		gap: var(--toast-viewport-gap);
+		@include flex-column(var(--toast-viewport-gap));
 
 		width: var(--toast-viewport-width);
 		max-width: var(--toast-viewport-max-width);

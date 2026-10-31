@@ -2,29 +2,39 @@ export const TOAST_MESSAGES = {
   demo: {
     demoMessage: {
       title: 'Toast Title',
-      description: `Lorem ipsum dolor sit amet`
+      content: `Lorem ipsum dolor sit amet`
     }
   },
   formDemo: {
     success: {
       title: 'Submission Successful',
-      description: 'Form submitted sucessfuly'
+      content: 'Form submitted sucessfuly'
     },
     fail: {
       title: 'Submission Failed',
-      description: 'There was a problem submitting your form'
+      content: 'There was a problem submitting your form'
     }
   },
   alertDialogDemo: {
     message: {
       title: 'Alert Dialog Demo',
-      description: 'Confirm successful'
+      content: 'Confirm successful'
     }
   },
   dialogDemo: {
     message: {
       title: 'Dialog Demo',
-      description: 'Folder created sucessfuly'
+      content: 'Folder created sucessfuly'
+    }
+  },
+  exportStyle: {
+    success: {
+      title: 'Export sucessful',
+      content: 'Your style has been sucessfuly exported'
+    },
+    error: {
+      title: 'Export failed',
+      content: 'There was a problem exporting your style'
     }
   }
 } as const;

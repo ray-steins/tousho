@@ -7,11 +7,7 @@ import { TOAST_MESSAGES } from "@/constants/toasts";
 export default function ToastDemo() {
   const { addToast } = useToastContext();
 
-  const ToastData: ToastData = {
-    title: TOAST_MESSAGES.demo.demoMessage.title,
-    content: TOAST_MESSAGES.demo.demoMessage.description
-  }
-
+  const ToastData: ToastData = TOAST_MESSAGES.demo.demoMessage
   const handleClick = () => {
     addToast(ToastData)
   }

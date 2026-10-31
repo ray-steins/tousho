@@ -12,6 +12,7 @@ import AlertDialogDemo from "./AlertDialog";
 import DialogDemo from "./Dialog";
 import Tooltip from "@/components/ui/tooltip/tooltip";
 import DropdownDemo from "./Dropdown";
+import SnackbarDemo from "./Snackbar";
 
 export default function MainPage() {
   const Tab1 = () => (
@@ -137,6 +138,7 @@ export default function MainPage() {
       <AlertDialogDemo />
       <DialogDemo />
       <DropdownDemo />
+      <SnackbarDemo />
     </div>
   )
 }
