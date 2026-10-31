@@ -1,0 +1,5 @@
+allowBuilds:
+  '@parcel/watcher': false
+  bcrypt: false
+  sharp: false
+  unrs-resolver: false
