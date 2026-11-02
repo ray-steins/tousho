@@ -7,7 +7,6 @@ import { DialogContextType, DialogData } from "@/types/Dialog";
 import { createContext, useContext, useState } from "react";
 
 import style from '../alertDialog/dialog.module.scss';
-import { PrimaryButton } from "../button";
 
 const DialogContext = createContext<DialogContextType | null>(null);
 
@@ -57,32 +56,45 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
       <RadixDialog.Root open={isOpen} onOpenChange={setIsOpen}>
         <RadixDialog.Portal>
           <RadixDialog.Overlay className={style['overlay']}>
-            <RadixDialog.Content className={style['overlay__container']}>
-              {data && (
+            {data && (
+              <RadixDialog.Content 
+                className={style['overlay__container']}
+
+                {...(data.strict && {
+                  onEscapeKeyDown: (e) => e.preventDefault(),
+                  onPointerDownOutside: (e) => e.preventDefault()
+                })}
+              >
                 <div className={style['overlay__container__contents']}>
-                  <div className={style['overlay__container__contents__details']}>
-                    <RadixDialog.Title 
-                      className={style['overlay__container__contents__details__title']}
-                    >
-                      { data.title }
-                    </RadixDialog.Title>
-                    <RadixDialog.Description 
-                      className={style['overlay__container__contents__details__description']}
-                    >
-                      { data.description }
-                    </RadixDialog.Description>
-                  </div>
+                  {(data.title || data.description) && (
+                    <div className={style['overlay__container__contents__details']}>
+                      {data.title && (
+                        <RadixDialog.Title 
+                          className={style['overlay__container__contents__details__title']}
+                        >
+                          { data.title }
+                        </RadixDialog.Title>
+                      )}
+                      {data.description && (
+                        <RadixDialog.Description 
+                          className={style['overlay__container__contents__details__description']}
+                        >
+                          { data.description }
+                        </RadixDialog.Description>
+                      )}
+                    </div>                    
+                  )}
                   <div className={style['overlay__container__contents__main']}>
                     { data.dialogContents }
                   </div>
-                </div>
-              )}
-              <RadixDialog.Close asChild className={style['close-button']}>
-                <button aria-label="Close">
-                  <X />
-                </button>
-              </RadixDialog.Close>
-            </RadixDialog.Content>
+                </div>              
+                <RadixDialog.Close asChild className={style['close-button']}>
+                  <button aria-label="Close">
+                    <X />
+                  </button>
+                </RadixDialog.Close>
+              </RadixDialog.Content>
+            )}            
           </RadixDialog.Overlay>
         </RadixDialog.Portal>
       </RadixDialog.Root>

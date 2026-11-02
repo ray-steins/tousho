@@ -1,6 +1,6 @@
 export type DialogConfig = {
-  title: React.ReactNode,
-  description: React.ReactNode,
+  title?: React.ReactNode,
+  description?: React.ReactNode,
   cancelText?: string,
   actionText?: string,
 }
@@ -10,7 +10,8 @@ export type AlertDialogData = DialogConfig & {
 }
 
 export type DialogData = DialogConfig & {
-  dialogContents: React.ReactNode
+  dialogContents: React.ReactNode,
+  strict?: boolean,
 }
 
 export type AlertDialogContextType = {
