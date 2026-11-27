@@ -10,7 +10,7 @@
 
   body {
     font-family: var(--font-global);
-    font-size: var(--fixed-font-size-semi-sm);
+    font-size: var(--font-size-semi-sm);
     font-weight: var(--font-weight-light);    
 
     padding: var(--unit-xsm);
@@ -22,7 +22,7 @@
   .lucide {
     stroke-width: 1.5px;
 
-    height: var(--fixed-font-size-m);
+    height: var(--font-size-m);
     width: auto;
   }
 }
