@@ -65,7 +65,7 @@
   color: var(--color-foreground);  
 }
 
-@mixin icon-button($padding: var(--unit-4px)) {
+@mixin icon-button($hover-behavior: 'circle') {
   @include transition;
 
   cursor: pointer;
@@ -74,12 +74,12 @@
   align-items: center;
   justify-content: center;
 
-  position: absolute;
-  top: $padding;
-  right: $padding;
-  left:auto;
+  position: relative;
+  top: 0;
+  right: 0;
+  left: auto;
 
-  padding: $padding;
+  padding: var(--unit-4px);
 
   border-radius: 50%;
 
@@ -90,11 +90,33 @@
     width: auto;
   }
 
-  &:hover {
-    background-color: rgba(from var(--color-primary) r g b / var(--opacity-hover));
-  }
+  @if $hover-behavior == 'circle' {
+    &:hover {
+      background-color: rgba(from var(--color-primary) r g b / var(--opacity-hover));
+    }
 
-  &:active {
-    background-color: rgba(from var(--color-primary) r g b / var(--opacity-pressed));
+    &:active {
+      background-color: rgba(from var(--color-primary) r g b / var(--opacity-pressed));
+    }
+  }
+  @if $hover-behavior == 'opacity' {
+    padding: 0;
+
+    :global(.lucide) {
+      @include transition;
+      opacity: var(--opacity-disabled);
+    }
+
+    &:hover {
+      :global(.lucide) {
+        opacity: calc(var(--opacity-disabled) + (var(--opacity-hover) * 3));
+      }
+    }
+
+    &:active {
+      :global(.lucide) {
+        opacity: calc(var(--opacity-disabled) + (var(--opacity-pressed) * 4));
+      }
+    }
   }
 }

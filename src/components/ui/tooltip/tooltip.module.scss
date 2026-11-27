@@ -2,7 +2,8 @@
 
 :global(:root) {
 	--tooltip-font-size: var(--font-size-sm);
-	--tooltip-vertical-padding: var(--unit-12px);
+
+	--tooltip-vertical-padding: var(--unit-8px);
 	--tooltip-horizontal-padding: calc(var(--tooltip-vertical-padding) * 1.25);	
 }
 
@@ -17,6 +18,8 @@
 		
 		color: var(--color-foreground);
 		font-size: var(--tooltip-font-size);
+
+		z-index: 999;
 
 		will-change: transform, opacity;
 		&[data-state="delayed-open"][data-side="top"] {

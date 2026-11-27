@@ -1,4 +1,4 @@
-@use '../../../styles/abstracts/index.scss' as *;
+@use '../../../styles/abstracts/index' as *;
 
 :global(:root) {
   --dropdown-group-label-color: var(--color-mute-half);
@@ -12,19 +12,18 @@
     @include flex-column(var(--unit-8px));
 
     border: none;
-    border-radius: var(--shape-ui-border-radius);
 
     &[data-side="top"] {
-      animation-name: slideDownAndFade;
+      @include pivotalPopOut(bottom);
     }
     &[data-side="right"] {
-      animation-name: slideLeftAndFade;
+      @include pivotalPopOut(left);
     }
     &[data-side="bottom"] {
-      animation-name: slideUpAndFade;
+      @include pivotalPopOut(bottom);
     }
     &[data-side="left"] {
-      animation-name: slideRightAndFade;
+      @include pivotalPopOut(right);
     }
   }
 

@@ -20,16 +20,16 @@
 		max-height: var(--popover-max-height);
 
 		&[data-state="open"][data-side="top"] {
-			animation-name: slideDownAndFade;
+			@include pivotalPopOut(bottom);
 		}
 		&[data-state="open"][data-side="right"] {
-			animation-name: slideLeftAndFade;
+			@include pivotalPopOut(left);
 		}
 		&[data-state="open"][data-side="bottom"] {
-			animation-name: slideUpAndFade;
+			@include pivotalPopOut(top);
 		}
 		&[data-state="open"][data-side="left"] {
-			animation-name: slideRightAndFade;
+			@include pivotalPopOut(right);
 		}
 
 		&:focus {
