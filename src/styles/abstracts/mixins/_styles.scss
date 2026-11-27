@@ -4,8 +4,8 @@
   --container-padding: var(--unit-16px);
 
   background-color: var(--color-background-container);
-  border: var(--border-container);
-  border-radius: var(--container-border-radius);
+  border: var(--shape-border-container);
+  border-radius: var(--shape-container-border-radius);
 
   padding: var(--container-padding);
 }
@@ -14,8 +14,10 @@
   --input-padding: var(--unit-8px);
   --input-border-radius: 4px;
 
+  font-family: var(--font-global);
+
   outline: none;
-  border: var(--border-container);
+  border: var(--shape-border-container);
 
   padding: var(--input-padding);
 
@@ -77,14 +79,16 @@
   }
 
   background-color: var(--color-background-container);
-  box-shadow: var(--ui-drop-shadow);
+  box-shadow: var(--shape-ui-drop-shadow-medium);
   
-  border: var(--border-container);
-  border-radius: var(--ui-border-radius);
+  // border: var(--shape-border-container);
+  border-radius: var(--shape-ui-border-radius);
 
   padding: var(--floating-overlay-padding);
 
   animation-duration: var(--transition-speed-quick);
 	animation-timing-function: var(--transition-timing);
 	will-change: transform, opacity;
+
+  z-index: 999;
 }

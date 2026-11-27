@@ -1,10 +1,10 @@
 'use client';
 
-import { Tab } from "@/components/contianers/tab/Tab";
+import { Tab } from "@/components/containers/tab/Tab";
 import { Input } from "@/components/ui/input/Input";
 import { usePrefix } from "@/contexts/Prefix";
 import { retrieveCurrentVariableValueFlat } from "@/lib/style";
-import { capitalize, convertCamel } from "@/lib/utils/stringUtils";
+import { capitalize } from "@/lib/utils/stringUtils";
 import { TabProps } from "@/types/Tab";
 import { FlatAppendedParsedCSSVariables, ParsedCSSVariableItem, ParsedCSSVariables } from "@/types/UI";
 import { useEffect, useState } from "react";
@@ -90,7 +90,7 @@ function EditInput({
           handleChange(variable, e.target.value);
         }}
 
-        value={`${values[variable]}`}
+        value={values[variable] ?? ''}
 
         type={type === 'number' ? 'text' : type}
       />
@@ -105,8 +105,7 @@ export default function EditTab({
   name: string,
   variables: ParsedCSSVariableItem
 }) {
-  const variableValues = retrieveCurrentVariableValueFlat(variables);   
-  const [values, setValues] = useState<FlatAppendedParsedCSSVariables>(variableValues);
+  const [values, setValues] = useState<FlatAppendedParsedCSSVariables>({});
 
   useEffect(() => {
     setValues(retrieveCurrentVariableValueFlat(variables));

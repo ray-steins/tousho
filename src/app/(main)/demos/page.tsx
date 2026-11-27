@@ -1,4 +1,4 @@
-import { Tab } from "@/components/contianers/tab/Tab";
+import { Tab } from "@/components/containers/tab/Tab";
 import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input/Input";
 import { Popover } from "@/components/ui/popover/Popover";

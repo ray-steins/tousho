@@ -14,12 +14,14 @@
 	--toast-title-font-size: var(--fixed-font-size-m);
 	--toast-title-font-weight: var(--font-weight-semi-bold);
 	
-	--toast-description-font-size: var(--fixed-font-size-semi-sm);
+	--toast-description-font-size: var(--font-size-semi-sm);
 }
 
 @layer components {
 	.toast-viewport {
-		@include flex-column(var(--toast-viewport-gap));
+		display: flex;
+		flex-direction: column;
+		gap: var(--toast-viewport-gap);
 
 		width: var(--toast-viewport-width);
 		max-width: var(--toast-viewport-max-width);
@@ -83,9 +85,5 @@
 		&[data-swipe="end"] {
 			animation: swipeOut var(--transition-speed-quick) var(--transition-timing);
 		}
-
-		&__close {
-			@include close-button(var(--unit-12px));
-		}	
 	}	
 }

@@ -10,7 +10,6 @@
 @layer components {
 	.popover-content {
 		@include floating-overlay;
-		box-shadow: none;
 
 		position: relative;
 
@@ -34,8 +33,7 @@
 		}
 
 		&:focus {
-			box-shadow: var(--ui-drop-shadow);
-
+			box-shadow: var(--shape-ui-drop-shadow-high);
 			border-color: var(--color-primary);
 
 			.popover-content__arrow {
@@ -51,10 +49,6 @@
 
 		&__arrow {
 			fill: var(--color-border);
-		}
-
-		&__close {
-			@include close-button;
 		}
 	}
 }

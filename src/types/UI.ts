@@ -14,7 +14,7 @@ export type CSSVariablesList<K = string> = Record<string, {
   variables: CSSVariables<K>
 }>
 export type CSSVariables<K = string> = (
-  | ({ name: K, type: CSSVariableType } | { name: K, type: 'select', options: string })
+  | ({ name: K, type?: CSSVariableType } | { name: K, type: 'select', options: string })
   | { name: string, variables: CSSVariables<K> }
 )[]
 

@@ -70,12 +70,13 @@ export function parseVariables(variableData: {
           }]
         } else {
           const label = convertCamel(v.name);
-          const cssVariable = `--${convertCamel(listName, 'dash')}-${convertCamel(v.name, 'dash')}`
+          const cssVariable = `--${convertCamel(listName, 'dash')}-${convertCamel(v.name, 'dash')}`;
+          const type = v.type ?? 'number'
 
           return [v.name, {
             label,
             variable: cssVariable,
-            type: v.type
+            type
           }]
         }
       })

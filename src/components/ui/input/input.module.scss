@@ -29,14 +29,14 @@
       color: var(--color-primary);
     }
     &:has(.wrapper__p-root__input:focus) &__p-root {
-      border: var(--border-size) solid var(--color-primary);
+      border: var(--shape-border-size) solid var(--color-primary);
     }
 
     &__input {
       @include input-style;
 
       &:focus {
-        border: var(--border-size) solid var(--color-primary);
+        border: var(--shape-border-size) solid var(--color-primary);
       }
     }
 

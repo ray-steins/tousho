@@ -15,7 +15,6 @@
   @include vertical-padding(var(--button-vertical-padding));
   @include horizontal-padding(var(--button-horiztonal-padding));
 
-  cursor: pointer;
   user-select: none;
 
   border: none;
@@ -43,7 +42,7 @@
 
 @mixin ghost-button {
   background-color: transparent;
-  border: calc(var(--border-size) + .2px) solid var(--color-primary);
+  border: calc(var(--shape-border-size) + .2px) solid var(--color-primary);
   color: var(--color-primary);
 
   &--interactive {
@@ -66,8 +65,9 @@
   color: var(--color-foreground);  
 }
 
-@mixin close-button($padding: var(--unit-16px)) {
-  all: unset;
+@mixin icon-button($padding: var(--unit-4px)) {
+  @include transition;
+
   cursor: pointer;
 
   display: inline-flex;
@@ -79,13 +79,22 @@
   right: $padding;
   left:auto;
 
+  padding: $padding;
+
+  border-radius: 50%;
+
   color: var(--color-mute-half);
 
+  .lucide {
+    height: 1.3rem;
+    width: auto;
+  }
+
   &:hover {
-    color: var(--color-primary);
+    background-color: rgba(from var(--color-primary) r g b / var(--opacity-hover));
   }
 
   &:active {
-    color: var(--color-mute);
+    background-color: rgba(from var(--color-primary) r g b / var(--opacity-pressed));
   }
 }

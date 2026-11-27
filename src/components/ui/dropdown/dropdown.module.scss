@@ -12,7 +12,7 @@
     @include flex-column(var(--unit-8px));
 
     border: none;
-    border-radius: var(--ui-border-radius);
+    border-radius: var(--shape-ui-border-radius);
 
     &[data-side="top"] {
       animation-name: slideDownAndFade;
@@ -32,10 +32,10 @@
     @include flex-column(var(--unit-2px));
 
     &__label {
-      color: var(--group-label-color);
+      color: var(--dropdown-group-label-color);
 
-      font-size: var(--group-label-font-size);
-      font-weight: var(--group-label-font-weight); 
+      font-size: var(--dropdown-group-label-font-size);
+      font-weight: var(--dropdown-group-label-font-weight); 
     }
   }
 

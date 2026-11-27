@@ -1,10 +1,19 @@
 :root {
-  --border-size: 1.5px;
-  --border-container: var(--border-size) solid var(--color-border);
+  --shape-border-size: 1.5px;
+  --shape-border-container: var(--shape-border-size) solid var(--color-border);
 
-  --container-drop-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
-  --container-border-radius: 8px;
+  --shape-container-drop-shadow: var(--shape-ui-drop-shadow-high);
+  --shape-container-border-radius: 8px;
 
-  --ui-drop-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
-  --ui-border-radius: 8px;
+  --shape-ui-drop-shadow-low:
+    0 1px 2px rgba(0, 0, 0, 0.05), 
+    0 4px 12px rgba(0, 0, 0, 0.03);
+  --shape-ui-drop-shadow-medium:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08), 
+    0 10px 30px -5px rgba(0, 0, 0, 0.05);
+  --shape-ui-drop-shadow-high:
+    0 15px 35px -5px rgba(0, 0, 0, 0.1), 
+    0 5px 15px 0 rgba(0, 0, 0, 0.05);
+
+  --shape-ui-border-radius: 8px;
 }

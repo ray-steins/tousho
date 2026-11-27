@@ -66,23 +66,6 @@ export default function DropdownDemo() {
     }
   }
 
-const DropdownItems: DropdownConfig = {
-  newTab: {
-    label: 'New Tab',
-    action: () => { console.log('New tab created.') }
-  },
-  moreTools: {
-    label: 'More Tools',
-    type: 'sub',
-    items: {
-      savePage: {
-        label: 'Save Page',
-        action: () => { console.log('Save page activiated') }
-      }
-    }
-  }
-}
-
   return (
     <>
       <Dropdown config={ Test }>

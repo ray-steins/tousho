@@ -11,13 +11,15 @@ import { CSSVariablesList, ParsedCSSVariableItem, ParsedCSSVariables } from "@/t
 import EditTab from "./tabs/EditTab";
 import { TabProps } from "@/types/Tab";
 import { convertCamel } from "@/lib/utils/stringUtils";
-import { Tab } from "@/components/contianers/tab/Tab";
-import { generateFieldNames, PrefixMap, sortPrefixMapArray } from "@/lib/utils/prefix";
+import { Tab } from "@/components/containers/tab/Tab";
+import { PrefixMap, sortPrefixMapArray } from "@/lib/utils/prefix";
 import { PrefixProvider } from "@/contexts/Prefix";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import { DIALOG_CONFIG } from "@/constants/dialog";
 
 import style from './editForm.module.scss';
+import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
+import { TOAST_MESSAGES } from "@/constants/toasts";
 
 function batchParseCSSVariables (variables: CSSVariablesList) {
   return Object.fromEntries(
@@ -66,23 +68,40 @@ function ExportDialogContents({
 }: {
   data: Record<string, any>
 }) {
+  const { closeDialog } = useDialogContext();
+  const { addToast } = useToastContext();
+
   const actionText = DIALOG_CONFIG.exportStyle.actionText;
   const json = JSON.stringify(data, null, 2);
 
+  const toastData = {
+    sucess: TOAST_MESSAGES.exportStyle.success,
+    fail: TOAST_MESSAGES.exportStyle.error
+  } satisfies Record<string, ToastData>;
+
   const handleExport = () => {
-    const blob = new Blob([json], { type: 'application/json' });
+    try {
+      const blob = new Blob([json], { type: 'application/json' });
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
 
-    link.href = url;
-    link.download = 'style.json';
+      link.href = url;
+      link.download = 'style.json';
 
-    document.body.appendChild(link);
-    link.click();
-    
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+      document.body.appendChild(link);
+      link.click();
+      
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      closeDialog();
+      addToast(toastData.sucess);
+    } catch (error) {
+      console.error(error);
+
+      addToast(toastData.fail)
+    }
   }
 
   return (

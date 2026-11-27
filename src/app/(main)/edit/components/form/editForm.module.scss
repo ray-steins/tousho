@@ -3,6 +3,8 @@
 .export-dialog-content {
   @include flex-column(var(--unit-16px));
 
+  width: 100%;
+
   flex: 1;
   min-height: 0;
 
@@ -10,8 +12,8 @@
     flex: 1;
     overflow: auto;
 
-    border: var(--border-container);
-    border-radius: var(--ui-border-radius);
+    border: var(--shape-border-container);
+    border-radius: var(--shape-ui-border-radius);
 
     padding: var(--unit-8px);
   }
