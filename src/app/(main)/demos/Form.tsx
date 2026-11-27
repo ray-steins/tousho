@@ -12,11 +12,11 @@ export default function FormDemo() {
   const FormToastData: Record<'success' | 'fail', ToastData> = {
     success: {
       title: TOAST_MESSAGES.formDemo.success.title,
-      content: TOAST_MESSAGES.formDemo.success.description
+      content: TOAST_MESSAGES.formDemo.success.content
     },
     fail: {
       title: TOAST_MESSAGES.formDemo.fail.title,
-      content: TOAST_MESSAGES.formDemo.fail.description
+      content: TOAST_MESSAGES.formDemo.fail.content
     }
   }
 

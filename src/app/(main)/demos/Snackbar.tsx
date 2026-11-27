@@ -7,7 +7,7 @@ export default function SnackbarDemo() {
   const { addSnackbar } = useSnackbarContext();
 
   const handleAddSnackbar = () => {
-    addSnackbar({ text: 'Success', state: 'success' });
+    addSnackbar({ text: 'Snacbkar Demo: Success', state: 'success' });
   }
 
   return (

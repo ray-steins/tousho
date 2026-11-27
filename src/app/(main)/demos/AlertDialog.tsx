@@ -13,7 +13,7 @@ export default function AlertDialogDemo() {
   const demoDialogConfig = ALERT_DIALOG_CONFIG.demoAlertDialog;
   const demoDialogToastData: ToastData = {
     title: TOAST_MESSAGES.alertDialogDemo.message.title,
-    content: TOAST_MESSAGES.alertDialogDemo.message.description
+    content: TOAST_MESSAGES.alertDialogDemo.message.content
   }
 
   const handleSubmit = () => {
