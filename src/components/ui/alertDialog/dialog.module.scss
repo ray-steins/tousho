@@ -69,6 +69,19 @@
           }
         }
 
+        &__head {
+          display: flex;
+
+          &__title {
+            flex: 1;
+          }
+
+          &__close {
+            display: flex;
+            flex-direction: end;
+          }
+        }
+
         &__main {
           display: flex;
 

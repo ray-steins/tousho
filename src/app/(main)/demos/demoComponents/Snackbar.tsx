@@ -7,14 +7,14 @@ export default function SnackbarDemo() {
   const { addSnackbar } = useSnackbarContext();
 
   const handleAddSnackbar = () => {
-    addSnackbar({ text: 'Snackbar demo' });
+    addSnackbar({ text: 'Snacbkar Demo' });
   }
 
   return (
     <div>
       <PrimaryButton onClick={handleAddSnackbar}>
-        Click me for a Snacks
+        Click me for a Snackbar
       </PrimaryButton>
     </div>
   )
-}
+} 

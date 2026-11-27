@@ -1,4 +1,4 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
 
 :global(:root) {
   --dropdown-group-label-color: var(--color-mute-half);
@@ -20,7 +20,7 @@
       @include pivotalPopOut(left);
     }
     &[data-side="bottom"] {
-      @include pivotalPopOut(bottom);
+      @include pivotalPopOut(top);
     }
     &[data-side="left"] {
       @include pivotalPopOut(right);

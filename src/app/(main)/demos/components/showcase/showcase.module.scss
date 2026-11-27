@@ -1,0 +1,42 @@
+@use '../../../../../styles/abstracts' as *;
+
+.showcase {
+  @include container;
+  @include flex-column(var(--unit-16px));
+
+  min-width: 200px;
+  max-width: 400px;
+  width: fit-content;
+
+  border: none;
+  box-shadow: var(--shape-ui-drop-shadow-medium);
+
+  &__head {
+    width: 100%;
+    min-width: 0;
+    contain: inline-size;
+
+    &__title {
+      @include flex-column();
+
+      &__main {
+        font-size: var(--font-size-semi-sm);
+        font-weight: var(--font-weight-medium);
+      }
+
+      &__description {
+        font-size: var(--font-size-sm);
+      }
+    }
+  }
+
+  &__component {
+    @include container;
+    @include full-size;
+    @include full-center;
+
+    width: 100%;
+
+    overflow: auto;
+  }
+}

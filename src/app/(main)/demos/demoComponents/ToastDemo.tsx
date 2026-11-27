@@ -14,7 +14,7 @@ export default function ToastDemo() {
 
   return (
     <div>
-      <PrimaryButton onClick={handleClick}>Click me for a Toast!</PrimaryButton>
+      <PrimaryButton onClick={handleClick}>Click me for a Toast</PrimaryButton>
     </div>
   )
 }

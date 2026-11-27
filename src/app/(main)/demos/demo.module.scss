@@ -1,0 +1,11 @@
+@use '../../../styles/abstracts' as *;
+
+.showcase-grid {
+  width: 100%;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--unit-32px);
+  padding: var(--unit-32px);
+}

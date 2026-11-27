@@ -70,7 +70,7 @@ export default function DropdownDemo() {
     <>
       <Dropdown config={ Test }>
         <Dropdown.Trigger>
-          <PrimaryButton>Click me for a dropdown</PrimaryButton>
+          <PrimaryButton>Click me to open a Dropdown</PrimaryButton>
         </Dropdown.Trigger>
       </Dropdown>
     </>
