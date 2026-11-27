@@ -4,7 +4,7 @@ import { PrimaryButton } from "@/components/ui/button";
 import Form from "@/components/ui/form/Form";
 import { Input } from "@/components/ui/input/Input";
 import Toast, { ToastData, useToastContext } from "@/components/ui/toast/Toast";
-import { TOAST_MESSAGES } from "@/config/toasts";
+import { TOAST_MESSAGES } from "@/constants/toasts";
 
 export default function FormDemo() {
   const { addToast } = useToastContext();
@@ -12,11 +12,11 @@ export default function FormDemo() {
   const FormToastData: Record<'success' | 'fail', ToastData> = {
     success: {
       title: TOAST_MESSAGES.formDemo.success.title,
-      content: TOAST_MESSAGES.formDemo.success.description
+      content: TOAST_MESSAGES.formDemo.success.content
     },
     fail: {
       title: TOAST_MESSAGES.formDemo.fail.title,
-      content: TOAST_MESSAGES.formDemo.fail.description
+      content: TOAST_MESSAGES.formDemo.fail.content
     }
   }
 

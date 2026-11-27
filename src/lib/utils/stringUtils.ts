@@ -1,10 +1,11 @@
 export function capitalize(str: string) {
-  if (!str) return "";
+  if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 export function titleCase(str: string) {
-  if (!str) return "";
+  if (!str) return '';
+
   return str
   .toLowerCase()
   .split(' ')
@@ -13,7 +14,8 @@ export function titleCase(str: string) {
 }
 
 export function neutralizeString(str: string) {
-  if (!str) return "";
+  if (!str) return '';
+
   return str    
     .toLowerCase()
     .trim()
@@ -22,9 +24,18 @@ export function neutralizeString(str: string) {
     .replace(/-+/g, '-');
 }
 
+export function convertCamel(str: string, mode?: 'caps' | 'dash'): string {
+  if (!str) return '';
+  const split = str.replace(/[A-Z]/g, (match) => ` ${match}`);
+
+  if (!mode || mode === 'caps') return titleCase(split);
+  if (mode === 'dash') return neutralizeString(split);
+  return '';
+}
+
 export function intComma(str: string) {
-  if (!str) return "";
-  let arr = str.split("").reverse().filter(a => a !== ',');
+  if (!str) return '';
+  let arr = str.split('').reverse().filter(a => a !== ',');
   let i = -1
 
   for (const c of arr) {
@@ -48,3 +59,28 @@ export function flattenObject(obj: Record<string, any>, prefix?: string): Record
     return acc;
   }, {} as Record<string, any>);
 };
+
+export function calculateString(expression: string): number {
+  const parts = expression.trim().split(/\s+/);
+  if (parts.length !== 3) {
+    throw new Error('Invalid format. Use (x [ operator ] y)');
+  }
+
+  const [left, operator, right] = parts;
+  const a = Number(left);
+  const b = Number(right);
+
+  const operations: Record<string, (x: number, y: number) => number> = {
+    '+': (x, y) => x + y,
+    '-': (x, y) => x - y,
+    '*': (x, y) => x * y,
+    '/': (x, y) => x / y,
+  };
+
+  const fn = operations[operator];
+  if (!fn) {
+    throw new Error(`Unsupported operator: ${operator}`);
+  }
+
+  return fn(a, b);
+}

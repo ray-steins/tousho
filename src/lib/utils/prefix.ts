@@ -14,20 +14,20 @@ export function generateFieldNames(
   parentKey = '',
   parentPrefix = ''
 ) {
-  const names: Record<string, string> = {};
+  let names: Record<string, string> = {};
 
   for (const [k, v] of Object.entries(map)) {
+    if (!v) continue;
+    
     const key = parentKey ? `${parentKey}${capitalize(k)}` : k;
-    const prefix = parentPrefix ? `${parentPrefix}${v.prefix}:` : `${v.prefix}:`;
-
+    const prefix = parentPrefix ? `${parentPrefix}${v.prefix}.` : `${v.prefix}.`;
     names[key] = prefix;
 
     if (v.subprefixes) {
       const nested = generateFieldNames(v.subprefixes, key, prefix);
-      Object.assign(names, nested);
+      names = { ...names, ...nested }; 
     }
   }
-
   return names;
 }
 
@@ -40,7 +40,7 @@ export function sortPrefixMapArray(array: [string, FormDataEntryValue][]) {
     const key = v[0]
     const val = v[1]
 
-    const keyTree = key.split(':');
+    const keyTree = key.split('.');
     for (const k of keyTree) {
       if (!current[k]) {
         let value = {};

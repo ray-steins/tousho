@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Toast as RadixToast, Tooltip } from "radix-ui";
+import { Tooltip } from "radix-ui";
 
 import "@/styles/global.scss";
-import "@/styles/tokens.scss";
+import "@/styles/tokens/index.scss";
+
 import React from "react";
 import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
+import Snackbar, { SnackbarProvider } from "@/components/ui/snackbar/snackbar";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"]
-})
+});
 
 export const metadata: Metadata = {
   title: "Tousho",
-  description: "A default starter template by [ STEINS REI ]",
+  description: "A default starter template generator by [ Ray Steins ]",
 };
 
 export default function RootLayout({
@@ -30,24 +32,23 @@ export default function RootLayout({
         <Tooltip.Provider
           delayDuration={400}
         >
-          <RadixToast.Provider
-            duration={3200}
-            swipeDirection='right'
-          >
-            <AlertDialogProvider>
-              <DialogProvider>
-                <ToastProvider>
+          <AlertDialogProvider>
+            <DialogProvider>
+              <ToastProvider>
+                <SnackbarProvider>
                   <AlertDialog>
                     <Dialog>
                       <Toast>
-                        { children }
+                        <Snackbar>
+                          { children }
+                        </Snackbar>
                       </Toast>
                     </Dialog>
                   </AlertDialog>
-                </ToastProvider>
-              </DialogProvider>
-            </AlertDialogProvider>
-          </RadixToast.Provider>
+                </SnackbarProvider>
+              </ToastProvider>
+            </DialogProvider>
+          </AlertDialogProvider>
         </Tooltip.Provider>
       </body>
     </html>
